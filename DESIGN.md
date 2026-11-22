@@ -255,3 +255,12 @@
 - **中英混排**：`text-autospace` 自动在汉字与西文、数字之间留出间隙，`text-spacing-trim` 收紧连续的全角标点；日期、编号使用等宽数字。
 - **页脚**：最底部用描边的 `m0NSYuke` 字标呼应首页，被页面底边切开、向下渐隐。
 - **文章标题**放大到 `--text-display-1`。
+
+## 8. 字体：参照 anthropic.com（2026-11）
+
+- 标题：Source Serif 4（可变字体，带光学尺寸），常规字重 400，字距 -0.02em，大标题 -0.025em；中文标题用 Noto Serif SC Regular 子集（m0 Serif）。
+- 正文与界面：Instrument Sans（可变字体）；中文回落到系统中文无衬线。
+- 小标签（eyebrow、编号、卡片类别、页脚标题、§ 章节号）改为无衬线小字、句首大写、轻微字距，不再用等宽大写加宽字距。
+- 等宽 IBM Plex Mono 只留给代码、终端、快捷键提示和网址栏。
+- 字形覆盖写在 `website/src/styles/type.css`，最后加载；巨型字标 `m0NSYuke` 仍用 Barlow Condensed。
+- 都是开源字体；不使用 Anthropic 自有字体。

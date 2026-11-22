@@ -2,7 +2,7 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 // Preload the two webfonts the first screen needs (body text and the wordmark).
-const PRELOAD = [/inter-latin-400-normal-[\w-]+\.woff2$/, /barlow-condensed-latin-700-normal-[\w-]+\.woff2$/];
+const PRELOAD = [/instrument-sans-latin-wght-normal-[\w-]+\.woff2$/, /source-serif-4-latin-opsz-normal-[\w-]+\.woff2$/, /barlow-condensed-latin-700-normal-[\w-]+\.woff2$/];
 function preloadFonts() {
   return {
     name: "preload-fonts",

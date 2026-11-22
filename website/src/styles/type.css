@@ -1,0 +1,41 @@
+/* Type, after anthropic.com: regular-weight serif headlines set slightly tight, one clean sans for everything
+   else, and small labels in plain sans rather than spaced-out monospace capitals. Open fonts only:
+   Source Serif 4 (with optical sizes) for Latin headlines, Instrument Sans for text. Chinese keeps
+   Noto Serif SC (m0 Serif subset) and the system Chinese sans. Monospace stays for code, the terminal,
+   keyboard hints and URLs. Loaded last. */
+
+:root {
+  --font-sans: "Instrument Sans Variable", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", "m0 Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --tracking-display: -0.02em;
+  --tracking-label: 0.01em;
+}
+
+body { font-family: var(--font-sans); font-optical-sizing: auto; }
+
+/* Headlines: regular weight, a little tighter as they grow. */
+.serif, .section-title, .page-title, .hero-tagline, .article-title, .prose h2, .prose h3, .related-title,
+.direction-tag, .note-card-title, .map-origin-tag, .timeline-title, .featured-name, .footer-line,
+.about-title, .interest-tag, .contact-title, .project-card-name, .project-name, .project-tagline,
+.project-extra-title, .feature-title, .workflow-title, .prompt-ticker-text {
+  font-weight: var(--weight-regular);
+  letter-spacing: var(--tracking-display);
+}
+.hero-tagline, .page-title, .project-name, .about-title, .article-title { letter-spacing: -0.025em; }
+.featured-stats strong, .project-stats strong { font-weight: var(--weight-regular); letter-spacing: -0.02em; }
+
+/* Body copy: plain and calm. */
+.hero-intro, .section-lede, .featured-tagline, .project-summary, .contact-lede { letter-spacing: -0.005em; }
+
+/* Labels: small sans, sentence case, quiet colour. */
+.eyebrow, .direction-index, .timeline-label, .featured-label, .featured-others-label, .hero-contact,
+.project-card-kind, .footer-heading, .morph-index, .interest-index, .projects-index span, .feature-index,
+.workflow-index, .project-toc-title, .project-toc-toggle .project-toc-index, .segmented-count, .note-meta,
+.article-meta time, .footer-copy, .chapter::before {
+  font-family: var(--font-sans);
+  letter-spacing: var(--tracking-label);
+  text-transform: none;
+}
+.eyebrow, .featured-others-label, .footer-heading, .timeline-label, .project-toc-title { font-size: var(--text-label); line-height: var(--leading-label); }
+.featured-label, .project-card-kind, .hero-contact { font-size: var(--text-label); line-height: var(--leading-label); }
+.chapter::before { font-size: var(--text-caption); }
