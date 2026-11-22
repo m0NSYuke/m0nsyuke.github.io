@@ -4,11 +4,12 @@ import Morph from '../components/Morph';
 import Picture from '../components/Picture';
 import Reveal from '../components/Reveal';
 import {DirectionCards, KnowledgeMap, NoteGrid, TagPill, Timeline} from '../components/Notes';
-import {ProjectCards} from '../components/Showcase';
-import {articles, directions} from '../lib/site';
+import {FeaturedProject, ProjectCards} from '../components/Showcase';
+import ContactCard from '../components/Contact';
+import {articles, directions, settings} from '../lib/site';
 import {useT} from '../lib/i18n';
 
-const LINES = [['cmd', 'whoami'], ['out', 'm0NSYuke / learning in public'], ['cmd', 'open ./knowledge']];
+const LINES = [['cmd', 'whoami'], ['out', 'm0NSYuke / embodied AI'], ['cmd', 'ls ./shipped'], ['out', 'atlas  soclook  paperlab']];
 
 // Types once per browser session; otherwise (and with reduced motion) shows the full text.
 function Terminal() {
@@ -70,11 +71,13 @@ function Hero() {
       <div className="hero-grid">
         <div className="hero-copy">
           <p className="hero-tagline">{t('tagline')}</p>
+          <p className="hero-intro">{t('hero.intro')}</p>
           <ul className="hero-topics" role="list" aria-label={t('hero.topics')}>{directions.map(direction => <li key={direction.tag}><TagPill tag={direction.tag}/></li>)}</ul>
           <div className="button-row">
-            <a className="button button-primary" href="#notes">{t('hero.read')}<ArrowRight size={18} aria-hidden="true"/></a>
-            <a className="button button-secondary" href="#about">{t('hero.about')}</a>
+            <a className="button button-primary" href="#projects">{t('hero.projects')}<ArrowRight size={18} aria-hidden="true"/></a>
+            <a className="button button-secondary" href="#notes">{t('hero.read')}</a>
           </div>
+          {settings.email && <a className="text-link hero-contact" href={`mailto:${settings.email}`}>{t('hero.contact')} · {settings.email}<ArrowUpRight size={14} aria-hidden="true"/></a>}
         </div>
         <Terminal/>
         <HeroArt/>
@@ -87,13 +90,17 @@ export default function Home() {
   const t = useT();
   return <>
     <Hero/>
-    <section className="section container chapter" aria-labelledby="directions-title">
-      <Reveal className="section-head">
-        <h2 id="directions-title" className="section-title">{t('home.directions')}</h2>
-        <p className="section-lede">{t('home.directionsLede')}</p>
+    <section className="section container chapter home-projects" aria-labelledby="projects-title">
+      <Reveal className="section-head section-head-row">
+        <div className="section-head-copy">
+          <h2 id="projects-title" className="section-title">{t('home.projects')}</h2>
+          <p className="section-lede">{t('home.projectsLede')}</p>
+        </div>
+        <a className="text-link" href="#projects">{t('home.allProjects')}<ArrowUpRight size={16} aria-hidden="true"/></a>
       </Reveal>
-      <Reveal><Morph/></Reveal>
-      <DirectionCards/>
+      <FeaturedProject/>
+      <p className="featured-others-label">{t('featured.others')}</p>
+      <ProjectCards skip="model-atlas"/>
     </section>
     <section className="section container chapter" aria-labelledby="notes-title">
       <Reveal className="section-head section-head-row">
@@ -102,15 +109,13 @@ export default function Home() {
       </Reveal>
       <NoteGrid notes={articles.slice(0, 3)}/>
     </section>
-    <section className="section container chapter" aria-labelledby="projects-title">
-      <Reveal className="section-head section-head-row">
-        <div className="section-head-copy">
-          <h2 id="projects-title" className="section-title">{t('home.projects')}</h2>
-          <p className="section-lede">{t('home.projectsLede')}</p>
-        </div>
-        <a className="text-link" href="#projects">{t('home.allProjects')}<ArrowUpRight size={16} aria-hidden="true"/></a>
+    <section className="section container chapter" aria-labelledby="directions-title">
+      <Reveal className="section-head">
+        <h2 id="directions-title" className="section-title">{t('home.directions')}</h2>
+        <p className="section-lede">{t('home.directionsLede')}</p>
       </Reveal>
-      <ProjectCards/>
+      <Reveal><Morph/></Reveal>
+      <DirectionCards/>
     </section>
     <div className="section container chapter"><KnowledgeMap/></div>
     <section className="section container home-about chapter" aria-labelledby="about-title">
@@ -120,6 +125,9 @@ export default function Home() {
         <a className="button button-secondary" href="#about">{t('hero.about')}<ArrowRight size={18} aria-hidden="true"/></a>
       </Reveal>
       <Timeline/>
+    </section>
+    <section className="section container home-contact" aria-labelledby="home-contact-title">
+      <ContactCard headingId="home-contact-title" title={t('home.contact')} lede={t('home.contactLede')}/>
     </section>
   </>;
 }

@@ -1,9 +1,9 @@
-import {ArrowUpRight, BookOpen, Copy, GithubLogo, Rss} from '@phosphor-icons/react';
+import {ArrowUpRight} from '@phosphor-icons/react';
+import ContactCard from '../components/Contact';
 import Logo from '../components/Logo';
 import Reveal from '../components/Reveal';
-import {TagPill, Timeline} from '../components/Notes';
-import {copyText} from '../components/Toast';
-import {articles, directions, RSS_URL, settings} from '../lib/site';
+import {Timeline} from '../components/Notes';
+import {articles, directions, settings} from '../lib/site';
 import {bioText, directionDescription, directionName, tagLabel, useLang, useT} from '../lib/i18n';
 
 export default function About() {
@@ -49,20 +49,7 @@ export default function About() {
     </section>
 
     <section className="about-block about-contact" aria-labelledby="contact-title">
-      <Reveal className="contact-card">
-        <h2 id="contact-title" className="contact-title">{t('about.contact')}</h2>
-        <p className="contact-lede">{t('about.contactLede')}</p>
-        {settings.email && <div className="contact-email">
-          <a href={`mailto:${settings.email}`}>{settings.email}</a>
-          <button type="button" className="button button-secondary icon-only" onClick={() => copyText(settings.email, t('about.emailCopied'))} aria-label={t('about.copyEmail')}><Copy size={18} aria-hidden="true"/></button>
-        </div>}
-        <ul className="contact-row" role="list">
-          {settings.github && <li><a className="button button-secondary" href={settings.github} target="_blank" rel="noreferrer"><GithubLogo size={18} aria-hidden="true"/>GitHub<ArrowUpRight size={14} aria-hidden="true"/></a></li>}
-          {settings.xiaohongshu && <li><a className="button button-secondary" href={settings.xiaohongshu} target="_blank" rel="noreferrer"><BookOpen size={18} aria-hidden="true"/>{t('about.xhs')}<ArrowUpRight size={14} aria-hidden="true"/></a></li>}
-          <li><a className="button button-secondary" href={RSS_URL} target="_blank" rel="noreferrer"><Rss size={18} aria-hidden="true"/>{t('about.rss')}</a></li>
-        </ul>
-        <ul className="contact-tags" role="list" aria-hidden="true">{directions.map(direction => <li key={direction.tag}><TagPill tag={direction.tag}/></li>)}</ul>
-      </Reveal>
+      <ContactCard headingId="contact-title" title={t('about.contact')} lede={t('about.contactLede')}/>
     </section>
   </div>;
 }

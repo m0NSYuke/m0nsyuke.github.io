@@ -96,11 +96,48 @@ export function PromptTicker() {
   </p>;
 }
 
-// Home page teaser: one large card per project.
-export function ProjectCards() {
+// Home page lead: the strongest project, playing, with its numbers and links.
+export function FeaturedProject({id = 'model-atlas'}) {
+  const lang = useLang(), t = useT();
+  const project = showcase.find(entry => entry.id === id);
+  const text = projectText(project, lang);
+  const url = project.live.startsWith('http') ? project.live : `m0nsyuke.github.io${project.live}`;
+  return <Reveal className="featured">
+    <div className="featured-media">
+      <div className="browser-frame">
+        <div className="browser-bar" aria-hidden="true"><i/><i/><i/><span>{url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span></div>
+        <div className="browser-view">
+          {project.video
+            ? <DemoVideo src={asset(project.video)} poster={asset(`${project.image(lang)}-1600.webp`)} label={t('projects.videoLabel', project.name)}/>
+            : <ProjectShot name={project.image(lang)} alt={t('projects.shotLabel', project.name)} sizes="(min-width: 1248px) 700px, 94vw" width={1600} height={960}/>}
+        </div>
+      </div>
+    </div>
+    <div className="featured-copy">
+      <p className="featured-label"><span className="featured-dot" aria-hidden="true"/>{t('featured.label')} · {text.kind}</p>
+      <h3 className="featured-name">{project.name}</h3>
+      <p className="featured-tagline">{text.tagline}</p>
+      <p className="featured-summary">{text.summary}</p>
+      <ul className="featured-stats" role="list">
+        {text.stats.map(([value, suffix, label]) => <li key={label}>
+          <strong><CountUp value={value} suffix={suffix}/></strong>
+          <span>{label}</span>
+        </li>)}
+      </ul>
+      <div className="project-links">
+        <a className="button button-primary" href={project.live}>{text.liveLabel}<ArrowUpRight size={18} aria-hidden="true"/></a>
+        <a className="button button-secondary" href={`#projects/${project.id}`}>{t('featured.more')}<ArrowRight size={16} aria-hidden="true"/></a>
+        <a className="text-link" href={project.repo} target="_blank" rel="noreferrer">{t('projects.source')}<ArrowUpRight size={14} aria-hidden="true"/></a>
+      </div>
+    </div>
+  </Reveal>;
+}
+
+// Home page teaser: one large card per project (optionally leaving one out).
+export function ProjectCards({skip} = {}) {
   const lang = useLang(), t = useT();
   return <Reveal as="ul" stagger className="project-cards" role="list">
-    {showcase.map((project, index) => {
+    {showcase.map((project, index) => ({project, index})).filter(({project}) => project.id !== skip).map(({project, index}) => {
       const text = projectText(project, lang);
       return <li key={project.id}>
         <a className="project-card" href={`#projects/${project.id}`}>
