@@ -1,6 +1,7 @@
 import {useEffect, useId, useRef, useState} from 'react';
 import {ArrowRight, MagnifyingGlass, X} from '@phosphor-icons/react';
 import {articleHref, directions, items, loadFullContent} from '../lib/site';
+import {projectText, showcase} from '../lib/showcase';
 import {directionName, noteSummary, noteTitle, tagLabel, useLang, useT} from '../lib/i18n';
 
 const CLOSE_MS = 150;
@@ -55,20 +56,46 @@ export default function Search({open, onClose, triggerRef}) {
     }
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const closeOnNav = () => onClose();
+    window.addEventListener('hashchange', closeOnNav);
+    return () => window.removeEventListener('hashchange', closeOnNav);
+  }, [open, onClose]);
+
   const normalized = query.trim();
-  const results = normalized ? items.map(item => {
+  const needle = normalized.toLowerCase();
+  const projectResults = normalized ? showcase.map(project => {
+    const zh = project.zh, en = project.en, text = projectText(project, lang);
+    const haystack = `${project.name} ${project.tags.join(' ')} ${zh.kind} ${zh.tagline} ${zh.summary} ${zh.body} ${en.kind} ${en.tagline} ${en.summary} ${en.body}`.toLowerCase();
+    return haystack.includes(needle) ? {
+      key: `project-${project.id}`,
+      href: `projects/${project.id}`,
+      meta: `${t('search.project')} · ${text.kind}`,
+      title: project.name,
+      summary: text.tagline,
+    } : null;
+  }).filter(Boolean) : [];
+  const noteResults = normalized ? items.map(item => {
     const haystack = `${item.title} ${item.summary} ${item.tag} ${noteTitle(item, lang)} ${noteSummary(item, lang)} ${tagLabel(item.tag, lang)}`.toLowerCase();
     const body = bodies[item.id] || '';
-    const inMeta = haystack.includes(normalized.toLowerCase());
-    const inBody = !inMeta && body.toLowerCase().includes(normalized.toLowerCase());
-    return inMeta || inBody ? {item, snippet: inBody ? excerpt(body, normalized) : ''} : null;
-  }).filter(Boolean).slice(0, 8) : [];
-  const visit = item => { window.location.hash = articleHref(item).slice(1); onClose(); };
+    const inMeta = haystack.includes(needle);
+    const inBody = !inMeta && body.toLowerCase().includes(needle);
+    return inMeta || inBody ? {
+      key: `note-${item.id}`,
+      href: articleHref(item).slice(1),
+      meta: `${tagLabel(item.tag, lang)} · ${t(`section.${item.section}`)}`,
+      title: noteTitle(item, lang),
+      summary: (inBody ? excerpt(body, normalized) : '') || noteSummary(item, lang),
+    } : null;
+  }).filter(Boolean) : [];
+  const results = [...projectResults, ...noteResults].slice(0, 8);
+  const visit = entry => { window.location.hash = entry.href; onClose(); };
   const keydown = event => {
     if (!results.length) return;
     if (event.key === 'ArrowDown') { event.preventDefault(); setActive(value => (value + 1) % results.length); }
     else if (event.key === 'ArrowUp') { event.preventDefault(); setActive(value => (value - 1 + results.length) % results.length); }
-    else if (event.key === 'Enter') { event.preventDefault(); visit(results[Math.min(active, results.length - 1)].item); }
+    else if (event.key === 'Enter') { event.preventDefault(); visit(results[Math.min(active, results.length - 1)]); }
   };
   useEffect(() => { setActive(0); }, [normalized]);
   useEffect(() => { document.getElementById(`${listId}-${active}`)?.scrollIntoView({block: 'nearest'}); }, [active]);
@@ -85,10 +112,10 @@ export default function Search({open, onClose, triggerRef}) {
         {normalized && results.length > 0 && <>
           <p className="search-label" aria-live="polite">{t('search.count', results.length)}</p>
           <ul id={listId} role="listbox" aria-label={t('search.results')} className="search-results">
-            {results.map(({item, snippet}, index) => <li key={item.id} id={`${listId}-${index}`} role="option" aria-selected={index === active} className="search-result" onClick={() => visit(item)} onMouseMove={() => setActive(index)}>
-              <span className="search-result-meta">{tagLabel(item.tag, lang)} · {t(`section.${item.section}`)}</span>
-              <span className="search-result-title">{highlight(noteTitle(item, lang), normalized)}</span>
-              <span className="search-result-summary">{highlight(snippet || noteSummary(item, lang), normalized)}</span>
+            {results.map((entry, index) => <li key={entry.key} id={`${listId}-${index}`} role="option" aria-selected={index === active} className="search-result" onClick={() => visit(entry)} onMouseMove={() => setActive(index)}>
+              <span className="search-result-meta">{entry.meta}</span>
+              <span className="search-result-title">{highlight(entry.title, normalized)}</span>
+              <span className="search-result-summary">{highlight(entry.summary, normalized)}</span>
             </li>)}
           </ul>
         </>}

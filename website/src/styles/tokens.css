@@ -130,8 +130,8 @@
   --dur-short: 150ms;
   --dur-medium: 250ms;
   --dur-long: 400ms;
-  --dur-reveal: 900ms;
-  --reveal-distance: 24px;
+  --dur-reveal: 620ms;
+  --reveal-distance: 18px;
   --page-distance: 8px;
 }
 

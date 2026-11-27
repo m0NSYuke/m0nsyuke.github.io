@@ -3,15 +3,16 @@ import {ArrowRight, ArrowUpRight} from '@phosphor-icons/react';
 import Morph from '../components/Morph';
 import Picture from '../components/Picture';
 import Reveal from '../components/Reveal';
-import {DirectionCards, KnowledgeMap, NoteGrid, TagPill, Timeline} from '../components/Notes';
+import {DirectionCards, KnowledgeMap, NoteGrid, Timeline} from '../components/Notes';
 import {FeaturedProject, ProjectCards} from '../components/Showcase';
 import ContactCard from '../components/Contact';
 import {articles, directions, settings} from '../lib/site';
-import {useT} from '../lib/i18n';
+import {tagLabel, useLang, useT} from '../lib/i18n';
 
-const LINES = [['cmd', 'whoami'], ['out', 'm0NSYuke / embodied AI'], ['cmd', 'ls ./shipped'], ['out', 'atlas  soclook  paperlab']];
+const SHIPPED = [['atlas', '#projects/model-atlas', 'Model Atlas'], ['soclook', '#projects/soclook', 'SOCLOOK'], ['paperlab', '#projects/paperlab', 'PaperLab']];
+const LINES = [['cmd', 'whoami'], ['out', 'm0NSYuke / embodied AI'], ['cmd', 'ls ./shipped'], ['links', 'atlas  soclook  paperlab']];
 
-// Types once per browser session; otherwise (and with reduced motion) shows the full text.
+// Types once per browser session; once complete, shipped entries become interactive links.
 function Terminal() {
   const t = useT();
   const [typed, setTyped] = useState(() => {
@@ -21,16 +22,22 @@ function Terminal() {
   useEffect(() => {
     if (typed >= total) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { setTyped(Infinity); return; }
-    const timer = setTimeout(() => setTyped(value => value + 1), typed === 0 ? 500 : 38);
+    const timer = setTimeout(() => setTyped(value => value + 1), typed === 0 ? 450 : 34);
     if (typed + 1 >= total) try { sessionStorage.setItem('terminal-typed', '1'); } catch {}
     return () => clearTimeout(timer);
   }, [typed, total]);
+  const done = typed >= total;
   let remaining = typed;
-  return <div className="terminal" aria-label={t('terminal.label')} role="img">
+  return <div className="terminal" aria-label={t('terminal.label')} role="region">
     {LINES.map(([kind, text], index) => {
       const shown = text.slice(0, Math.max(0, remaining));
       remaining -= text.length;
-      return <p key={index} className={kind} aria-hidden="true">{kind === 'cmd' && <span className="prompt">&gt; </span>}{shown}<span className="ghost">{text.slice(shown.length)}</span></p>;
+      if (kind === 'links' && done) {
+        return <p key={index} className="out terminal-links">
+          {SHIPPED.map(([label, href, name]) => <a key={label} className="terminal-link" href={href} title={name}>{label}</a>)}
+        </p>;
+      }
+      return <p key={index} className={kind === 'links' ? 'out' : kind} aria-hidden={!done || undefined}>{kind === 'cmd' && <span className="prompt">&gt; </span>}{shown}<span className="ghost">{text.slice(shown.length)}</span></p>;
     })}
     <span className="terminal-caret" aria-hidden="true"/>
   </div>;
@@ -64,7 +71,7 @@ function HeroArt() {
 }
 
 function Hero() {
-  const t = useT();
+  const lang = useLang(), t = useT();
   return <section className="hero" aria-labelledby="hero-title">
     <div className="container">
       <h1 id="hero-title" className="wordmark">m0NSYuke</h1>
@@ -72,7 +79,7 @@ function Hero() {
         <div className="hero-copy">
           <p className="hero-tagline">{t('tagline')}</p>
           <p className="hero-intro">{t('hero.intro')}</p>
-          <ul className="hero-topics" role="list" aria-label={t('hero.topics')}>{directions.map(direction => <li key={direction.tag}><TagPill tag={direction.tag}/></li>)}</ul>
+          <ul className="hero-topics" role="list" aria-label={t('hero.topics')}>{directions.map(direction => <li key={direction.tag}><a className="tag-pill" href={`#notes/${encodeURIComponent(direction.tag)}`}>{tagLabel(direction.tag, lang)}</a></li>)}</ul>
           <div className="button-row">
             <a className="button button-primary" href="#projects">{t('hero.projects')}<ArrowRight size={18} aria-hidden="true"/></a>
             <a className="button button-secondary" href="#notes">{t('hero.read')}</a>

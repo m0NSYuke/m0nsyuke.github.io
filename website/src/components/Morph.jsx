@@ -52,7 +52,7 @@ function lines() {
 export default function Morph() {
   const t = useT();
   const stages = t('morph.stages');
-  const canvas = useRef(null), api = useRef(null);
+  const canvas = useRef(null), stagesRef = useRef(null), api = useRef(null);
   const [stage, setStage] = useState(0), [playing, setPlaying] = useState(true);
   const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -113,6 +113,7 @@ export default function Morph() {
       }
       const alphas = light ? [0.32, 0.55, 0.85] : [0.22, 0.45, 0.85];
       buckets.forEach((path, index) => { context.strokeStyle = `rgb(${color} / ${alphas[index]})`; context.lineWidth = index === 2 ? 1.1 : 0.8; context.stroke(path); });
+      stagesRef.current?.style.setProperty('--progress', (value / 3).toFixed(4));
     };
     const tick = now => {
       frame = 0;
@@ -152,7 +153,7 @@ export default function Morph() {
   return <figure className="morph">
     <canvas ref={canvas} className="morph-canvas" role="img" aria-label={t('morph.label')}/>
     <figcaption className="morph-bar">
-      <ol className="morph-stages" role="list" style={{'--progress': stage / (stages.length - 1)}}>
+      <ol ref={stagesRef} className="morph-stages" role="list" style={{'--progress': stage / (stages.length - 1)}}>
         {stages.map((label, index) => <li key={label}>
           <button type="button" aria-pressed={stage === index} onClick={() => api.current?.go(index)}>
             <span className="morph-index">{String(index + 1).padStart(2, '0')}</span>{label}

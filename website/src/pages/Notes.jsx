@@ -29,9 +29,27 @@ function useFlip(listRef, key) {
 export default function Notes({topic}) {
   const lang = useLang(), t = useT();
   const filter = FILTERS.includes(topic) ? topic : '全部';
-  const listRef = useRef(null);
+  const listRef = useRef(null), groupRef = useRef(null);
   const data = articles.filter(item => filter === '全部' || item.tag === filter);
   const snapshot = useFlip(listRef, filter);
+  useLayoutEffect(() => {
+    const group = groupRef.current;
+    if (!group) return;
+    const sync = () => {
+      const active = group.querySelector('[aria-checked="true"]');
+      if (!active) return;
+      group.style.setProperty('--seg-x', `${active.offsetLeft}px`);
+      group.style.setProperty('--seg-y', `${active.offsetTop}px`);
+      group.style.setProperty('--seg-w', `${active.offsetWidth}px`);
+      group.style.setProperty('--seg-h', `${active.offsetHeight}px`);
+      group.style.setProperty('--seg-ready', '1');
+      group.dataset.thumb = '1';
+    };
+    sync();
+    const ro = new ResizeObserver(sync);
+    ro.observe(group);
+    return () => ro.disconnect();
+  }, [filter, lang]);
   const select = tag => { snapshot(); window.location.hash = tag === '全部' ? 'notes' : `notes/${encodeURIComponent(tag)}`; };
   const keydown = event => {
     const index = FILTERS.indexOf(filter);
@@ -48,7 +66,8 @@ export default function Notes({topic}) {
       <h1 className="page-title" tabIndex={-1}>{t('notes.title')}</h1>
       <p className="page-lede">{t('notes.lede')}</p>
     </header>
-    <div className="segmented" role="radiogroup" aria-label={t('notes.filter')} onKeyDown={keydown}>
+    <div ref={groupRef} className="segmented" role="radiogroup" aria-label={t('notes.filter')} onKeyDown={keydown}>
+      <span className="segmented-thumb" aria-hidden="true"/>
       {FILTERS.map(tag => {
         const count = tag === '全部' ? articles.length : articles.filter(item => item.tag === tag).length;
         return <button key={tag} type="button" role="radio" data-tag={tag} aria-checked={filter === tag} tabIndex={filter === tag ? 0 : -1} onClick={() => select(tag)}>

@@ -23,18 +23,20 @@ function useThemePreference() {
 
 function ThemeSwitch({compact = false}) {
   const preference = useThemePreference(), t = useT();
+  const activeIndex = Math.max(0, THEMES.findIndex(([value]) => value === preference));
   const keydown = event => {
     const step = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[event.key];
     if (!step) return;
     event.preventDefault();
-    const index = (THEMES.findIndex(([value]) => value === preference) + step + THEMES.length) % THEMES.length;
-    const button = event.currentTarget.children[index];
+    const index = (activeIndex + step + THEMES.length) % THEMES.length;
+    const button = event.currentTarget.querySelectorAll('button')[index];
     setPreference(THEMES[index][0], button);
-    button.focus();
+    button?.focus();
   };
-  return <div className={`theme-switch ${compact ? 'compact' : ''}`} role="radiogroup" aria-label={t('theme.group')} onKeyDown={keydown}>
+  return <div className={`theme-switch ${compact ? 'compact' : ''}`} role="radiogroup" aria-label={t('theme.group')} style={{'--theme-index': activeIndex}} onKeyDown={keydown}>
+    <span className="theme-switch-thumb" aria-hidden="true"/>
     {THEMES.map(([value, Icon]) => [value, t(`theme.${value}`), Icon]).map(([value, label, Icon]) => <button key={value} type="button" role="radio" aria-checked={preference === value} tabIndex={preference === value ? 0 : -1} aria-label={label} title={label} onClick={event => setPreference(value, event.currentTarget)}>
-      <Icon size={18} weight={preference === value ? 'fill' : 'regular'} aria-hidden="true"/>
+      <Icon size={17} weight={preference === value ? 'fill' : 'regular'} aria-hidden="true"/>
       {!compact && <span>{label}</span>}
     </button>)}
   </div>;

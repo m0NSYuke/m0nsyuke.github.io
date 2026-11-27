@@ -32,12 +32,12 @@ export function CountUp({value, suffix = ''}) {
       observer.disconnect();
       const start = performance.now();
       const step = now => {
-        const progress = Math.min(1, (now - start) / 1200);
+        const progress = Math.min(1, (now - start) / 700);
         setShown(Math.round(value * (1 - (1 - progress) ** 3)));
         if (progress < 1) frame = requestAnimationFrame(step);
       };
       frame = requestAnimationFrame(step);
-    }, {rootMargin: '0px 0px -10% 0px'});
+    }, {rootMargin: '0px 0px 40px 0px'});
     observer.observe(element);
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, [numeric, value]);
@@ -54,8 +54,8 @@ export function DemoVideo({src, poster, label}) {
     const video = ref.current;
     if (!video || !('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting && wanted.current) video.play().catch(() => {});
-      else video.pause();
+      if (entries[0].isIntersecting && wanted.current) { if (video.paused) video.play().catch(() => {}); }
+      else if (!video.paused) video.pause();
     }, {threshold: 0.35});
     observer.observe(video);
     return () => observer.disconnect();
@@ -66,7 +66,7 @@ export function DemoVideo({src, poster, label}) {
     if (video.paused) video.play().catch(() => {}); else video.pause();
   };
   return <div className="demo-video">
-    <video ref={ref} src={src} poster={poster} muted loop playsInline preload="none" aria-label={label}
+    <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" aria-label={label}
       onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}/>
     <button type="button" className="icon-button demo-toggle" onClick={toggle} aria-label={playing ? t('projects.pause') : t('projects.play')}>
       {playing ? <Pause size={18} weight="fill" aria-hidden="true"/> : <Play size={18} weight="fill" aria-hidden="true"/>}

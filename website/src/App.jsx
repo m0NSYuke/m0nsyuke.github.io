@@ -83,7 +83,7 @@ export function App() {
   useEffect(() => {
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     const move = event => {
-      const card = event.target.closest?.('.direction-card, .map-line, .project-card');
+      const card = event.target.closest?.('.direction-card, .map-line, .project-card, .featured, .note-card, .feature-list li, .pager-link');
       if (!card) return;
       const rect = card.getBoundingClientRect();
       card.style.setProperty('--mx', `${event.clientX - rect.left}px`);

@@ -16,7 +16,7 @@ export default function Reveal({as: Component = 'div', className = '', children,
       if (!entries[0].isIntersecting) return;
       element.classList.add('is-visible');
       observer.disconnect();
-    }, {rootMargin: '0px 0px -8% 0px'});
+    }, {rootMargin: '0px 0px 48px 0px', threshold: 0.01});
     observer.observe(element);
     return () => observer.disconnect();
   }, [delay, stagger]);

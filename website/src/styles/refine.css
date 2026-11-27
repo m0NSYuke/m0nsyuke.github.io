@@ -87,22 +87,22 @@ main { counter-reset: chapter; }
 @media (max-width: 767px) { .chapter::before { margin-bottom: var(--space-6); } }
 
 /* Surfaces: a faint wash and lit top edge so cards read as objects, not outlines. */
-.direction-card, .map-line, .morph, .project-card, .contact-card, .pager-link {
+.direction-card, .map-line, .morph, .project-card, .contact-card, .pager-link, .feature-list li, .live-lab {
   box-shadow: var(--edge-light), var(--shadow-1);
 }
-.direction-card, .map-line { background-image: var(--card-wash); }
+.direction-card, .map-line, .feature-list li { background-image: var(--card-wash); }
 
 /* Spotlight: cards light up where the pointer is, on the fill and along the border. */
-.direction-card, .map-line, .project-card { position: relative; }
-.direction-card::before, .map-line::before, .project-card::before {
+.direction-card, .map-line, .project-card, .featured, .note-card, .feature-list li, .pager-link { position: relative; }
+.direction-card::before, .map-line::before, .project-card::before, .featured::before, .note-card::before, .feature-list li::before, .pager-link::before {
   content: "";
   position: absolute;
   inset: -1px;
-  z-index: 1;
+  z-index: 2;
   padding: 1px;
   border-radius: inherit;
   background:
-    radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--color-art-line) / 70%), transparent 70%);
+    radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--color-art-line) / 72%), transparent 70%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -110,7 +110,7 @@ main { counter-reset: chapter; }
   pointer-events: none;
   transition: opacity var(--dur-long) var(--ease-standard);
 }
-.direction-card::after, .map-line::after {
+.direction-card::after, .map-line::after, .featured::after, .note-card::after, .feature-list li::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -121,10 +121,14 @@ main { counter-reset: chapter; }
   pointer-events: none;
   transition: opacity var(--dur-long) var(--ease-standard);
 }
-.direction-card > *, .map-line > * { position: relative; z-index: 1; }
+.direction-card > *, .map-line > *, .featured > *, .note-card > *, .feature-list li > * { position: relative; z-index: 1; }
 @media (hover: hover) and (pointer: fine) {
   .direction-card:hover::before, .direction-card:hover::after,
   .map-line:hover::before, .map-line:hover::after,
+  .featured:hover::before, .featured:hover::after,
+  .note-card:hover::before, .note-card:hover::after,
+  .feature-list li:hover::before, .feature-list li:hover::after,
+  .pager-link:hover::before,
   .project-card:hover::before { opacity: 1; }
 }
 

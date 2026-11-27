@@ -3,7 +3,10 @@
 .live-lab {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
+  overflow: hidden;
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
 }
 .lab-canvas { position: relative; min-height: 480px; background: var(--color-surface); cursor: grab; touch-action: none; }
 .lab-canvas:active { cursor: grabbing; }
