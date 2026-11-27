@@ -29,14 +29,14 @@ export default function About() {
         {directions.map((direction, index) => {
           const count = articles.filter(item => item.tag === direction.tag).length;
           return <li key={direction.tag}>
-            <a className="interest" href={`#notes/${encodeURIComponent(direction.tag)}`}>
+            <a className="interest" href={`#blog/${encodeURIComponent(direction.tag)}`}>
               <span className="interest-index">{String(index + 1).padStart(2, '0')}</span>
               <span className="interest-tag">{tagLabel(direction.tag, lang)}</span>
               <span className="interest-copy">
                 <strong>{directionName(direction, lang)}</strong>
                 <span>{directionDescription(direction, lang)}</span>
               </span>
-              <span className="interest-count">{t('notes.count', count)}<ArrowUpRight size={18} aria-hidden="true"/></span>
+              <span className="interest-count">{t('blog.count', count)}<ArrowUpRight size={18} aria-hidden="true"/></span>
             </a>
           </li>;
         })}

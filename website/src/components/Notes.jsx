@@ -26,7 +26,7 @@ export function NoteCard({item, headingLevel: Heading = 'h3'}) {
       <Picture file={item.image} sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 92vw" width={480} height={300}/>
     </div>
     <div className="note-card-body">
-      <div className="note-card-top"><TagPill tag={item.tag}/><span>{t(`section.${item.section}`)}</span></div>
+      <div className="note-card-top"><TagPill tag={item.tag}/><span className={`section-badge ${item.section === 'report' ? 'is-report' : ''}`}>{t(`section.${item.section}`)}</span></div>
       <Heading className="note-card-title">{noteTitle(item, lang)}</Heading>
       <p className="note-card-summary">{noteSummary(item, lang)}</p>
       <div className="note-card-foot"><NoteMeta item={item}/><span className="note-card-read">{t('note.read')}<ArrowUpRight size={16} aria-hidden="true"/></span></div>
@@ -46,12 +46,12 @@ export function DirectionCards({headingLevel: Heading = 'h3'}) {
     {directions.map((direction, index) => {
       const count = articles.filter(item => item.tag === direction.tag).length;
       return <li key={direction.tag}>
-        <a className="direction-card" href={`#notes/${encodeURIComponent(direction.tag)}`}>
+        <a className="direction-card" href={`#blog/${encodeURIComponent(direction.tag)}`}>
           <span className="direction-index">{String(index + 1).padStart(2, '0')}</span>
           <Heading className="direction-tag">{tagLabel(direction.tag, lang)}</Heading>
           <span className="direction-name">{directionName(direction, lang)}</span>
           <p>{directionDescription(direction, lang)}</p>
-          <span className="direction-count">{t('notes.count', count)}<ArrowRight size={16} aria-hidden="true"/></span>
+          <span className="direction-count">{t('blog.count', count)}<ArrowRight size={16} aria-hidden="true"/></span>
         </a>
       </li>;
     })}

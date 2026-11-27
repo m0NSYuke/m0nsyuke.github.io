@@ -172,6 +172,24 @@ mark { background: var(--color-mark); color: inherit; border-radius: var(--radiu
   white-space: nowrap;
 }
 
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  white-space: nowrap;
+}
+.section-badge.is-report {
+  min-height: var(--space-5);
+  padding: 0 var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  color: var(--color-accent);
+  font-weight: var(--weight-medium);
+}
+
 .status-label {
   display: inline-flex;
   align-items: center;

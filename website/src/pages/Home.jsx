@@ -79,10 +79,10 @@ function Hero() {
         <div className="hero-copy">
           <p className="hero-tagline">{t('tagline')}</p>
           <p className="hero-intro">{t('hero.intro')}</p>
-          <ul className="hero-topics" role="list" aria-label={t('hero.topics')}>{directions.map(direction => <li key={direction.tag}><a className="tag-pill" href={`#notes/${encodeURIComponent(direction.tag)}`}>{tagLabel(direction.tag, lang)}</a></li>)}</ul>
+          <ul className="hero-topics" role="list" aria-label={t('hero.topics')}>{directions.map(direction => <li key={direction.tag}><a className="tag-pill" href={`#blog/${encodeURIComponent(direction.tag)}`}>{tagLabel(direction.tag, lang)}</a></li>)}</ul>
           <div className="button-row">
             <a className="button button-primary" href="#projects">{t('hero.projects')}<ArrowRight size={18} aria-hidden="true"/></a>
-            <a className="button button-secondary" href="#notes">{t('hero.read')}</a>
+            <a className="button button-secondary" href="#blog">{t('hero.read')}</a>
           </div>
           {settings.email && <a className="text-link hero-contact" href={`mailto:${settings.email}`}>{t('hero.contact')} · {settings.email}<ArrowUpRight size={14} aria-hidden="true"/></a>}
         </div>
@@ -109,10 +109,10 @@ export default function Home() {
       <p className="featured-others-label">{t('featured.others')}</p>
       <ProjectCards skip="model-atlas"/>
     </section>
-    <section className="section container chapter" aria-labelledby="notes-title">
+    <section className="section container chapter" aria-labelledby="blog-title">
       <Reveal className="section-head section-head-row">
-        <h2 id="notes-title" className="section-title">{t('home.latest')}</h2>
-        <a className="text-link" href="#notes">{t('home.allNotes')}<ArrowUpRight size={16} aria-hidden="true"/></a>
+        <h2 id="blog-title" className="section-title">{t('home.latest')}</h2>
+        <a className="text-link" href="#blog">{t('home.allBlog')}<ArrowUpRight size={16} aria-hidden="true"/></a>
       </Reveal>
       <NoteGrid notes={articles.slice(0, 3)}/>
     </section>

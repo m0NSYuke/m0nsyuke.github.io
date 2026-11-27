@@ -124,7 +124,7 @@ export default function Search({open, onClose, triggerRef}) {
           <p>{t('search.browse')}</p>
         </div>}
         {(!normalized || !results.length) && <ul className="search-directions" role="list">
-          {directions.map(direction => <li key={direction.tag}><a href={`#notes/${encodeURIComponent(direction.tag)}`} onClick={onClose}><strong>{tagLabel(direction.tag, lang)}</strong><span>{directionName(direction, lang)}</span><ArrowRight size={16} aria-hidden="true"/></a></li>)}
+          {directions.map(direction => <li key={direction.tag}><a href={`#blog/${encodeURIComponent(direction.tag)}`} onClick={onClose}><strong>{tagLabel(direction.tag, lang)}</strong><span>{directionName(direction, lang)}</span><ArrowRight size={16} aria-hidden="true"/></a></li>)}
         </ul>}
       </div>
       <footer className="search-foot" aria-hidden="true">

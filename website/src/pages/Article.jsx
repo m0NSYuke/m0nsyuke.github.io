@@ -129,11 +129,11 @@ export default function Article({item, section}) {
   return <div className="article-page">
     <div className="reading-progress" aria-hidden="true"/>
     <article className="container article" ref={articleRef} aria-labelledby="article-title">
-      <a className="back-link" href="#notes"><ArrowLeft size={18} aria-hidden="true"/>{t('article.all')}</a>
+      <a className="back-link" href="#blog"><ArrowLeft size={18} aria-hidden="true"/>{t('article.all')}</a>
       <header className="article-head">
         <div className="article-meta">
           <TagPill tag={item.tag}/>
-          <span>{t(`section.${item.section}`)}</span>
+          <span className={`section-badge ${item.section === 'report' ? 'is-report' : ''}`}>{t(`section.${item.section}`)}</span>
           <span aria-hidden="true">·</span>
           <time dateTime={item.date}>{formatDate(item.date)}</time>
           <span aria-hidden="true">·</span>

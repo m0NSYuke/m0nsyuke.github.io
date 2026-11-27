@@ -7,7 +7,7 @@ import Search from './components/Search';
 import FontPreviewDock from './components/FontPreviewDock';
 import {Toaster} from './components/Toast';
 import Home from './pages/Home';
-import Notes from './pages/Notes';
+import Blog from './pages/Blog';
 import About from './pages/About';
 import {items, loadFullContent, settings} from './lib/site';
 import {bioText, noteSummary, noteTitle, tagLabel, translate, useLang, useT} from './lib/i18n';
@@ -39,7 +39,8 @@ function describe({page, id}, lang) {
   if (item && ['article', 'project', 'log'].includes(page)) return {title: noteTitle(item, lang), description: noteSummary(item, lang)};
   return ({
     home: {title: t('meta.home'), description},
-    notes: {title: id ? `${tagLabel(id, lang)} · ${t('meta.notes')}` : t('meta.notes'), description: t('meta.notesDescription')},
+    blog: {title: id ? `${tagLabel(id, lang)} · ${t('meta.blog')}` : t('meta.blog'), description: t('meta.blogDescription')},
+    notes: {title: id ? `${tagLabel(id, lang)} · ${t('meta.blog')}` : t('meta.blog'), description: t('meta.blogDescription')},
     lab: {title: t('meta.lab'), description: t('meta.labDescription')},
     about: {title: t('meta.about'), description: bioText(settings, lang)},
     projects: {title: t('meta.projects'), description: t('meta.projectsDescription')},
@@ -53,14 +54,14 @@ function NotFound({article = false}) {
   return <div className="container page empty-page">
     <h1 className="page-title" tabIndex={-1}>{t(article ? 'notFound.article' : 'notFound.title')}</h1>
     <p className="page-lede">{t('notFound.text')}</p>
-    <div className="button-row"><a className="button button-primary" href="#notes">{t('hero.read')}<ArrowRight size={18} aria-hidden="true"/></a><a className="button button-secondary" href="#">{t('notFound.home')}</a></div>
+    <div className="button-row"><a className="button button-primary" href="#blog">{t('hero.read')}<ArrowRight size={18} aria-hidden="true"/></a><a className="button button-secondary" href="#">{t('notFound.home')}</a></div>
   </div>;
 }
 
 function Page({location}) {
   const {page, id, section} = location;
   if (page === 'home') return <Home/>;
-  if (page === 'notes') return <Notes topic={id || '全部'}/>;
+  if (page === 'blog' || page === 'notes') return <Blog topic={id || '全部'}/>;
   if (page === 'about') return <About/>;
   if (page === 'lab') return <Lab/>;
   if (page === 'projects' || page === 'works') return <Projects focus={page === 'projects' ? id : undefined}/>;
@@ -78,7 +79,7 @@ export function App() {
   const [search, setSearch] = useState(false);
   const [announcement, setAnnouncement] = useState('');
   const searchRef = useRef(null), mainRef = useRef(null), previousPage = useRef(null);
-  const pageKey = ['notes', 'projects'].includes(location.page) ? location.page : `${location.page}/${location.id || ''}`;
+  const pageKey = ['blog', 'notes'].includes(location.page) ? 'blog' : location.page === 'projects' ? 'projects' : `${location.page}/${location.id || ''}`;
 
   // Card spotlight: hand the pointer position to whichever card is under it (CSS draws the light).
   useEffect(() => {

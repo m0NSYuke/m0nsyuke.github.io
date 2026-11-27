@@ -13,42 +13,42 @@ React、Motion 和 Three.js 实现黑金界面、搜索、筛选、滚动时间�
 
 文章的标题、摘要、标签、日期等信息在同名 `.json` 文件中，正文在 `.md` 中。
 
-## 新增技术博客
+## 新增技术博客 / 技术报告
 
-在 `website/content/published` 创建同名的两个文件，例如 `vla-reading-01.json` 和 `vla-reading-01.md`。先提交 Markdown，再提交 JSON，第二次提交会触发完整发布。也可以通过 GitHub 网页编辑器（仓库页面按 `.`）在一次提交中创建两个文件。
+在 `website/content/published` 创建同名的两个文件，例如 `vla-report-01.json` 和 `vla-report-01.md`。先提交 Markdown，再提交 JSON，第二次提交会触发完整发布。也可以通过 GitHub 网页编辑器（仓库页面按 `.`）在一次提交中创建两个文件。
 
-JSON 示例：
+JSON 示例（技术报告使用 `"section": "report"`，普通文章使用 `"section": "blog"`）：
 
 ```json
 {
-  "id": "vla-reading-01",
+  "id": "vla-report-01",
   "kind": "article",
-  "section": "blog",
-  "title": "我的第一篇 VLA 阅读笔记",
-  "summary": "本次阅读的问题、理解与记录。",
+  "section": "report",
+  "title": "我的第一篇 VLA 技术报告",
+  "summary": "实验设计、关键发现与方法对比总结。",
   "tag": "VLA",
-  "date": "2026-10-08",
+  "date": "2026-11-27",
   "image": "note-architecture.png",
   "status": "published",
   "sample": false
 }
 ```
 
-Markdown 示例：
+Markdown 示例（支持代码块高亮、表格、脚注与 KaTeX 数学公式）：
 
 ```markdown
-# 我的第一篇 VLA 阅读笔记
+# 我的第一篇 VLA 技术报告
 
-## 阅读的问题
+## 问题背景
 
-写下这次想理解的内容。
+写下这份技术报告要解决的核心问题。
 
-## 方法与理解
+## 方法与实验
 
-记录论文的方法，并区分原文结论和自己的理解。
+记录实现细节、实验对比和关键结论。
 ```
 
-`id` 必须与文件名一致，只能包含小写字母、数字和短横线。`section` 选择 `foundation`（基础知识）或 `blog`（技术博客）；`tag` 可使用 `VLA`、`WAM` 或 `视频生成`。日期使用 `YYYY-MM-DD`。封面可选 `note-architecture.png`、`note-spiral.png`、`note-wave.png`，或留空。
+`id` 必须与文件名一致，只能包含小写字母、数字和短横线。`section` 可选 `report`（技术报告，卡片与文章页带金色徽章，且博客页会自动开启类型筛选）、`blog`（技术博客）或 `foundation`（基础知识）；`tag` 可使用 `VLA`、`WAM`、`视频生成` 或自定义新标签（博客页会自动加入筛选栏）。日期使用 `YYYY-MM-DD`。封面可选 `note-architecture.png`、`note-spiral.png`、`note-wave.png`，或留空。
 
 公开项目可使用 `kind: "project"`，封面 `featured-morph.png`；仅填写希望公开的真实经历。
 

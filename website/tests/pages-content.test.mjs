@@ -44,3 +44,16 @@ test('Pages rejects content IDs that could reference files outside the article d
     assert.throws(()=>buildPages({contentRoot:f.content,outputRoot:f.output}),/Invalid content ID/);
   } finally {rmSync(f.root,{recursive:true,force:true});}
 });
+test('Pages accepts technical report section entries and exports them to content and RSS',()=>{
+  const f=fixture();
+  try {
+    const report={...f.entry,id:'vla-report-01',section:'report',title:'VLA Technical Report #1'};
+    writeFileSync(join(f.content,'published','vla-report-01.json'),JSON.stringify(report));
+    writeFileSync(join(f.content,'published','vla-report-01.md'),'# VLA Technical Report #1\n\n## Method\n\nDetails.');
+    const data=buildPages({contentRoot:f.content,outputRoot:f.output,siteUrl:'https://m0nsyuke.github.io'});
+    const found=data.items.find(item=>item.id==='vla-report-01');
+    assert.equal(found?.section,'report');
+    const rss=readFileSync(join(f.output,'rss.xml'),'utf8');
+    assert.ok(rss.includes('VLA Technical Report #1'));
+  } finally {rmSync(f.root,{recursive:true,force:true});}
+});

@@ -1,5 +1,42 @@
 /* Notes index, about, workbench and the search dialog. */
 
+/* Blog filters & segmented control */
+.blog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-6);
+}
+.blog-controls .segmented { margin-bottom: 0; }
+.blog-types {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.blog-types button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-secondary);
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  font-weight: var(--weight-medium);
+  transition: border-color var(--dur-short) var(--ease-standard), color var(--dur-short) var(--ease-standard), background-color var(--dur-short) var(--ease-standard);
+}
+@media (hover: hover) {
+  .blog-types button:hover { border-color: var(--color-border-strong); color: var(--color-text-primary); }
+}
+.blog-types button[aria-checked="true"] {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  color: var(--color-accent);
+}
+
 /* Segmented control */
 .segmented {
   position: relative;
@@ -39,7 +76,7 @@
   font-size: var(--text-label);
   line-height: var(--leading-label);
   font-weight: var(--weight-medium);
-  transition: color var(--dur-medium) var(--ease-standard);
+  transition: color var(--dur-short) var(--ease-standard);
 }
 .segmented button[aria-checked="true"] { color: var(--color-bg); }
 .segmented:not([data-thumb]) button[aria-checked="true"] { background: var(--color-text-primary); }

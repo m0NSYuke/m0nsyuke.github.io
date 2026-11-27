@@ -13,13 +13,13 @@ export const articles = items.filter(item => item.kind === 'article');
 export const projects = items.filter(item => item.kind === 'project');
 
 export const directions = [
-  {tag: 'VLA', name: '感知，理解，行动', description: '视觉、语言与动作，从基础概念走向模型阅读。'},
-  {tag: 'WAM', name: '在预测中寻找行动', description: '围绕模型定义、状态表示与训练评估，连接问题与笔记。'},
-  {tag: '视频生成', name: '让时间拥有形状', description: '从图像生成到时序与运动，记录论文和实践中的理解。'},
+  {tag: 'VLA', name: '感知，理解，行动', description: '视觉、语言与动作，从基础概念走向模型阅读与技术报告。'},
+  {tag: 'WAM', name: '在预测中寻找行动', description: '围绕模型定义、状态表示与训练评估，记录技术分析与实验思考。'},
+  {tag: '视频生成', name: '让时间拥有形状', description: '从图像生成到时序与运动，沉淀论文拆解与工程实践。'},
 ];
 
 export const formatDate = date => date.replaceAll('-', '.');
-export const noteCount = count => `${count} 篇笔记`;
+export const noteCount = count => `${count} 篇文章`;
 // About 400 Chinese characters a minute; never report less than one minute.
 export const readingMinutes = item => Math.max(1, Math.round((item.chars || 0) / 400));
 export const articleHref = item => `#${item.kind}/${item.id}`;

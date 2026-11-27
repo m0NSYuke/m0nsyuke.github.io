@@ -12,7 +12,7 @@ function RichText({content = ''}) {
   return <div dangerouslySetInnerHTML={{__html: html}}/>;
 }
 
-const kinds={article:'技术笔记',project:'作品',log:'工作日志'};
+const kinds={article:'技术博客',project:'作品',log:'工作日志'};
 const blank = kind => ({id:`${kind}-${Date.now().toString(36)}`,kind,section:'blog',title:'',summary:'',body:'',tag:'VLA',date:new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Shanghai'}),image:kind==='article'?'note-wave.png':kind==='project'?'featured-morph.png':'',status:'draft',sample:false});
 export default function Admin({onUpdated}) {
   const [session,setSession]=useState(null),[items,setItems]=useState([]),[settings,setSettings]=useState(null),[editor,setEditor]=useState(null),[isNew,setNew]=useState(false),[view,setView]=useState('content'),[filter,setFilter]=useState('all'),[password,setPassword]=useState(''),[confirmation,setConfirmation]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState(''),[error,setError]=useState(''),[preview,setPreview]=useState(false);
@@ -55,7 +55,7 @@ export default function Admin({onUpdated}) {
           <div className="editor-heading"><span className="eyebrow">{kinds[editor.kind]} / {editor.status==='draft'?'DRAFT':'PUBLISHED'}</span><button className="text-button" onClick={()=>setPreview(!preview)}><Eye size={16}/> {preview?'继续编辑':'阅读预览'}</button></div>
           {preview?<article className="prose editor-preview"><h1>{editor.title||'未命名内容'}</h1><p className="subtle">{editor.summary}</p><RichText content={editor.body}/></article>:<form className="editor-form" onSubmit={e=>{e.preventDefault();save('draft');}}>
             <label>标题<input required maxLength={120} value={editor.title} onChange={e=>field('title',e.target.value)}/></label>
-            {editor.kind==='article'&&<label>阅读分区<select value={editor.section||'blog'} onChange={e=>field('section',e.target.value)}><option value="foundation">基础知识</option><option value="blog">技术博客</option></select></label>}
+            {editor.kind==='article'&&<label>阅读分区<select value={editor.section||'blog'} onChange={e=>field('section',e.target.value)}><option value="report">技术报告</option><option value="blog">技术博客</option><option value="foundation">基础知识</option></select></label>}
             <div className="form-row"><label>日期<input type="date" required value={editor.date} onChange={e=>field('date',e.target.value)}/></label><label>标签<input maxLength={40} value={editor.tag} onChange={e=>field('tag',e.target.value)}/></label></div>
             <label>摘要<textarea maxLength={400} rows={2} value={editor.summary} onChange={e=>field('summary',e.target.value)}/></label>
             <label>正文 · Markdown<textarea className="markdown-input" rows={15} value={editor.body} onChange={e=>field('body',e.target.value)} placeholder={'# 标题\n\n写下你的想法…'}/></label>

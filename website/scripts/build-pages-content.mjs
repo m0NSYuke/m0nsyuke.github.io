@@ -18,7 +18,7 @@ export function compileContent(contentRoot) {
   const items=readdirSync(folder).filter(file=>file.endsWith('.json')).map(file=>{
     const input=read(resolve(folder,file));
     if(!/^[a-z0-9][a-z0-9-]{0,79}$/.test(input.id)||file!==`${input.id}.json`)throw new Error(`Invalid content ID: ${file}`);
-    if(!['article','project','log'].includes(input.kind)||!['foundation','blog'].includes(input.section)||input.status!=='published')throw new Error(`Only explicitly published content is allowed: ${file}`);
+    if(!['article','project','log'].includes(input.kind)||!['foundation','blog','report'].includes(input.section)||input.status!=='published')throw new Error(`Only explicitly published content is allowed: ${file}`);
     for(const field of ['title','summary','tag','date','image'])if(typeof input[field]!=='string')throw new Error(`Invalid ${field}: ${file}`);
     if(!input.title.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(input.date)||Number.isNaN(Date.parse(input.date))||!images.includes(input.image))throw new Error(`Invalid metadata: ${file}`);
     const body=readFileSync(resolve(folder,`${input.id}.md`),'utf8');
@@ -36,7 +36,7 @@ export function buildPages({contentRoot=resolve(root,'content'),outputRoot=resol
   mkdirSync(resolve(outputRoot,'data'),{recursive:true});
   writeFileSync(resolve(outputRoot,'data/content.json'),JSON.stringify(data));
   const articles=data.items.filter(item=>item.kind==='article');
-  writeFileSync(resolve(outputRoot,'rss.xml'),`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>m0NSYuke · 技术笔记</title><link>${xml(base)}</link><description>VLA、WAM 与视频生成的学习笔记。</description>${articles.map(item=>`<item><title>${xml(item.title)}</title><description>${xml(item.summary)}</description><link>${xml(base)}/#article/${xml(item.id)}</link><guid isPermaLink="false">${xml(item.id)}</guid><pubDate>${new Date(item.date).toUTCString()}</pubDate></item>`).join('')}</channel></rss>`);
+  writeFileSync(resolve(outputRoot,'rss.xml'),`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>m0NSYuke · 技术博客</title><link>${xml(base)}</link><description>VLA、WAM 与视频生成的技术报告、技术博客与基础知识。</description>${articles.map(item=>`<item><title>${xml(item.title)}</title><description>${xml(item.summary)}</description><link>${xml(base)}/#article/${xml(item.id)}</link><guid isPermaLink="false">${xml(item.id)}</guid><pubDate>${new Date(item.date).toUTCString()}</pubDate></item>`).join('')}</channel></rss>`);
   writeFileSync(resolve(outputRoot,'.nojekyll'),'');
   return data;
 }

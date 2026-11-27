@@ -31,13 +31,16 @@ function withMeta(html,{title,description,url,type='website'}) {
 const parser=new Marked();
 const pages=[];
 for(const item of data.items.filter(entry=>entry.kind==='article')) {
-  const url=`${site}/notes/${item.id}/`;
+  const url=`${site}/blog/${item.id}/`;
   const title=`${item.title} · m0NSYuke`;
   let html=withMeta(shell,{title,description:item.summary,url,type:'article'});
   // Forward people to the app route; crawlers read the article below.
   html=html.replace('<script>',`<script>location.replace('/#article/${item.id}'+(location.hash?'/'+location.hash.slice(1):''));</script>\n    <meta property="article:published_time" content="${item.date}" />\n    <script>`);
   const body=parser.parse(item.body.replace(/^#\s+.*\n/,''));
   html=html.replace('<div id="root"></div>',`<div id="root"><article style="max-width:680px;margin:48px auto;padding:0 20px"><h1>${escape(item.title)}</h1><p>${escape(item.summary)}</p>${body}</article></div>`);
+  mkdirSync(resolve(dist,'blog',item.id),{recursive:true});
+  writeFileSync(resolve(dist,'blog',item.id,'index.html'),html);
+  // Keep legacy /notes/<id>/ redirect pages so older shared links continue to resolve cleanly.
   mkdirSync(resolve(dist,'notes',item.id),{recursive:true});
   writeFileSync(resolve(dist,'notes',item.id,'index.html'),html);
   pages.push({url,date:item.date});
