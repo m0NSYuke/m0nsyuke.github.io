@@ -49,6 +49,8 @@
   }
 }
 .hero-copy .button-row { margin-top: var(--space-1); }
+.hero-copy .button-row .button svg { transition: transform var(--dur-medium) var(--ease-standard); }
+@media (hover: hover) { .hero-copy .button-row .button:hover svg { transform: translateX(3px); } }
 
 .terminal {
   grid-column: 7 / span 2;

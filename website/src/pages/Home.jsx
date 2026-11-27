@@ -81,7 +81,7 @@ function Hero() {
           <p className="hero-intro">{t('hero.intro')}</p>
           <ul className="hero-topics" role="list" aria-label={t('hero.topics')}>{directions.map(direction => <li key={direction.tag}><a className="tag-pill" href={`#blog/${encodeURIComponent(direction.tag)}`}>{tagLabel(direction.tag, lang)}</a></li>)}</ul>
           <div className="button-row">
-            <a className="button button-primary" href="#projects">{t('hero.projects')}<ArrowRight size={18} aria-hidden="true"/></a>
+            <a className="button button-secondary" href="#projects">{t('hero.projects')}<ArrowRight size={18} aria-hidden="true"/></a>
             <a className="button button-secondary" href="#blog">{t('hero.read')}</a>
           </div>
           {settings.email && <a className="text-link hero-contact" href={`mailto:${settings.email}`}>{t('hero.contact')} · {settings.email}<ArrowUpRight size={14} aria-hidden="true"/></a>}
