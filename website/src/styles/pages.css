@@ -3,6 +3,7 @@
 /* Segmented control */
 .segmented {
   position: relative;
+  isolation: isolate;
   display: inline-flex;
   flex-wrap: wrap;
   gap: var(--space-1);
@@ -14,16 +15,16 @@
 }
 .segmented-thumb {
   position: absolute;
+  z-index: 0;
   top: 0;
   left: 0;
-  height: var(--seg-h, 38px);
   border-radius: var(--radius-pill);
   background: var(--color-text-primary);
-  transform: translate(var(--seg-x, 4px), var(--seg-y, 4px));
-  width: var(--seg-w, 0px);
-  opacity: var(--seg-ready, 0);
-  transition: transform var(--dur-medium) var(--ease-emphasized-decel), width var(--dur-medium) var(--ease-emphasized-decel), opacity var(--dur-short) var(--ease-standard);
+  opacity: 0;
   pointer-events: none;
+}
+.segmented-thumb[data-animated] {
+  transition: transform var(--dur-medium) var(--ease-emphasized-decel), width var(--dur-medium) var(--ease-emphasized-decel);
 }
 .segmented button {
   position: relative;
