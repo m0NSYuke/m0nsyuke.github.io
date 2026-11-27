@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Builds the display serif: Noto Serif SC (whose Latin glyphs are Source Serif) subset to the characters
-// this site can show, so headings get a real serif on every system without a multi-megabyte font.
-// Runs before every build; new notes are picked up automatically.
+// Builds self-hosted CJK font subsets (Noto Serif SC + Noto Sans SC, weights 400 & 500)
+// scoped to the exact characters used across the site, keeping initial loads fast while
+// eliminating harsh Windows fallback (Microsoft YaHei) and weight mismatches.
 import {readFileSync, readdirSync, mkdirSync, writeFileSync} from 'node:fs';
 import {resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -10,50 +10,94 @@ import subsetFont from 'subset-font';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const source = require.resolve('@expo-google-fonts/noto-serif-sc/400Regular/NotoSerifSC_400Regular.ttf');
 const out = resolve(root, 'public/fonts');
+mkdirSync(out, {recursive: true});
 
-const texts = [];
+const SOURCES = {
+  serif400: require.resolve('@expo-google-fonts/noto-serif-sc/400Regular/NotoSerifSC_400Regular.ttf'),
+  serif500: require.resolve('@expo-google-fonts/noto-serif-sc/500Medium/NotoSerifSC_500Medium.ttf'),
+  sans400: require.resolve('@expo-google-fonts/noto-sans-sc/400Regular/NotoSansSC_400Regular.ttf'),
+  sans500: require.resolve('@expo-google-fonts/noto-sans-sc/500Medium/NotoSansSC_500Medium.ttf'),
+};
+
 const read = file => readFileSync(file, 'utf8');
 const walk = (dir, filter) => readdirSync(dir, {withFileTypes: true}).flatMap(entry => {
   const path = resolve(dir, entry.name);
   return entry.isDirectory() ? walk(path, filter) : filter(entry.name) ? [path] : [];
 });
-// Interface strings (the admin workbench uses the sans face only). The project showcase copy is long and
-// shown only on #projects, so the characters only it uses go into a second file the browser fetches on demand.
+
 const showcase = resolve(root, 'src/lib/showcase.js');
-for (const file of walk(resolve(root, 'src'), name => /\.(jsx?|json)$/.test(name) && !/^(Admin|Workbench)\.jsx$/.test(name) && !name.startsWith('generated-'))) if (file !== showcase) texts.push(read(file));
-// Published notes: metadata, plus headings from the bodies.
+const coreTexts = [];
+const extraTexts = [read(showcase)];
+
+for (const file of walk(resolve(root, 'src'), name => /\.(jsx?|json)$/.test(name) && !/^(Admin|Workbench)\.jsx$/.test(name) && !name.startsWith('generated-'))) {
+  if (file !== showcase) coreTexts.push(read(file));
+}
 for (const file of walk(resolve(root, 'content'), name => /\.(json|md)$/.test(name))) {
   const text = read(file);
-  texts.push(file.endsWith('.md') ? text.split('\n').filter(line => /^#{1,6}\s/.test(line) || /^\s*>/.test(line)).join('\n') : text);
+  if (file.endsWith('.md')) {
+    coreTexts.push(text.split('\n').filter(line => /^#{1,6}\s/.test(line) || /^\s*>/.test(line)).join('\n'));
+    extraTexts.push(text);
+  } else {
+    coreTexts.push(text);
+  }
 }
 
 const isCjk = char => /[　-〿㐀-鿿＀-￯‐-⁯]/u.test(char);
-const cjk = new Set();
-for (const char of texts.join('')) if (isCjk(char)) cjk.add(char);
-const extra = [...new Set(read(showcase))].filter(char => isCjk(char) && !cjk.has(char)).sort();
+const coreSet = new Set();
+for (const char of coreTexts.join('')) if (isCjk(char)) coreSet.add(char);
+for (const ch of '·×→←’‘“”§—…《》「」【】、，。：；？！（）') coreSet.add(ch);
+
+const extraChars = [...new Set(extraTexts.join(''))].filter(char => isCjk(char) && !coreSet.has(char)).sort();
+const coreCjk = [...coreSet].sort().join('');
+
 let ascii = '';
 for (let code = 32; code < 127; code++) ascii += String.fromCharCode(code);
-const characters = ascii + '·×→←’‘“”' + [...cjk].join('');
+const coreSerifChars = ascii + coreCjk;
 
-const font = await subsetFont(readFileSync(source), characters, {targetFormat: 'woff2'});
-mkdirSync(out, {recursive: true});
-writeFileSync(resolve(out, 'm0-serif.woff2'), font);
-console.log(`Built display serif: ${[...new Set(characters)].length} characters, ${(font.length / 1024).toFixed(1)} KB.`);
-
-// The showcase-only characters: same family, limited by unicode-range so it loads only where they appear.
-const ranges = [];
-for (const code of extra.map(char => char.codePointAt(0))) {
-  const last = ranges.at(-1);
-  if (last && code === last[1] + 1) last[1] = code; else ranges.push([code, code]);
+function toUnicodeRange(chars) {
+  const ranges = [];
+  for (const code of chars.map(char => char.codePointAt(0)).sort((a, b) => a - b)) {
+    const last = ranges.at(-1);
+    if (last && code <= last[1] + 1) last[1] = Math.max(last[1], code);
+    else ranges.push([code, code]);
+  }
+  const hex = code => code.toString(16).toUpperCase();
+  return ranges.map(([a, b]) => (a === b ? `U+${hex(a)}` : `U+${hex(a)}-${hex(b)}`)).join(', ');
 }
-const hex = code => code.toString(16).toUpperCase();
+
+const extraRange = extraChars.length ? toUnicodeRange(extraChars) : '';
+const cjkCoreRange = toUnicodeRange([...coreSet]);
+
+const jobs = [
+  {family: 'm0 Serif', weight: 400, file: 'm0-serif-400.woff2', source: SOURCES.serif400, chars: coreCjk, range: cjkCoreRange},
+  {family: 'm0 Serif', weight: 500, file: 'm0-serif-500.woff2', source: SOURCES.serif500, chars: coreCjk, range: cjkCoreRange},
+  {family: 'm0 Sans', weight: 400, file: 'm0-sans-400.woff2', source: SOURCES.sans400, chars: coreCjk, range: cjkCoreRange},
+  {family: 'm0 Sans', weight: 500, file: 'm0-sans-500.woff2', source: SOURCES.sans500, chars: coreCjk, range: cjkCoreRange},
+];
+
+if (extraChars.length) {
+  const extraStr = extraChars.join('');
+  jobs.push(
+    {family: 'm0 Serif', weight: 400, file: 'm0-serif-400-extra.woff2', source: SOURCES.serif400, chars: extraStr, range: extraRange},
+    {family: 'm0 Serif', weight: 500, file: 'm0-serif-500-extra.woff2', source: SOURCES.serif500, chars: extraStr, range: extraRange},
+    {family: 'm0 Sans', weight: 400, file: 'm0-sans-400-extra.woff2', source: SOURCES.sans400, chars: extraStr, range: extraRange},
+    {family: 'm0 Sans', weight: 500, file: 'm0-sans-500-extra.woff2', source: SOURCES.sans500, chars: extraStr, range: extraRange},
+  );
+}
+
+const buffers = new Map();
+const getSource = path => {
+  if (!buffers.has(path)) buffers.set(path, readFileSync(path));
+  return buffers.get(path);
+};
+
 let css = '/* Generated by scripts/build-fonts.mjs. */\n';
-if (extra.length) {
-  const extraFont = await subsetFont(readFileSync(source), extra.join(''), {targetFormat: 'woff2'});
-  writeFileSync(resolve(out, 'm0-serif-extra.woff2'), extraFont);
-  css += `@font-face {\n  font-family: "m0 Serif";\n  src: url("/fonts/m0-serif-extra.woff2") format("woff2");\n  font-weight: 500;\n  font-style: normal;\n  font-display: swap;\n  unicode-range: ${ranges.map(([a, b]) => (a === b ? `U+${hex(a)}` : `U+${hex(a)}-${hex(b)}`)).join(', ')};\n}\n`;
-  console.log(`Built showcase serif: ${extra.length} characters, ${(extraFont.length / 1024).toFixed(1)} KB.`);
+for (const job of jobs) {
+  const data = await subsetFont(getSource(job.source), job.chars, {targetFormat: 'woff2'});
+  writeFileSync(resolve(out, job.file), data);
+  css += `@font-face {\n  font-family: "${job.family}";\n  src: url("/fonts/${job.file}") format("woff2");\n  font-weight: ${job.weight};\n  font-style: normal;\n  font-display: swap;\n${job.range ? `  unicode-range: ${job.range};\n` : ''}}\n`;
+  console.log(`Built ${job.file}: ${[...new Set(job.chars)].length} chars, ${(data.length / 1024).toFixed(1)} KB.`);
 }
+
 writeFileSync(resolve(root, 'src/styles/generated-serif-extra.css'), css);

@@ -1,14 +1,5 @@
 /* Global reset, typography, buttons, state layers and motion primitives. Tokens only. */
 
-/* Display serif, subset at build time by scripts/build-fonts.mjs. */
-@font-face {
-  font-family: "m0 Serif";
-  src: url("/fonts/m0-serif.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 html {
   background: var(--color-bg);

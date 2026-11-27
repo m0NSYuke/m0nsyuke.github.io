@@ -1,33 +1,68 @@
-/* Type, after anthropic.com: regular-weight serif headlines set slightly tight, one clean sans for everything
-   else, and small labels in plain sans rather than spaced-out monospace capitals. Open fonts only:
-   Source Serif 4 (with optical sizes) for Latin headlines, Instrument Sans for text. Chinese keeps
-   Noto Serif SC (m0 Serif subset) and the system Chinese sans. Monospace stays for code, the terminal,
-   keyboard hints and URLs. Loaded last. */
+/* Type v2 — Anthropic Refined: Newsreader (optical editorial serif) + m0 Serif (Noto Serif SC 400/500)
+   for headings, Instrument Sans + m0 Sans (Noto Sans SC 400/500) for body & UI, IBM Plex Mono for code
+   and terminal. Eliminates Windows YaHei fallback and fixes CJK serif weight contrast on dark surfaces. */
 
 :root {
-  --font-sans: "Instrument Sans Variable", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
-  --font-serif: "Source Serif 4 Variable", "m0 Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
-  --tracking-display: -0.02em;
+  --font-sans: "Instrument Sans Variable", "m0 Sans", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", "m0 Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --tracking-display: -0.022em;
   --tracking-label: 0.01em;
 }
 
-body { font-family: var(--font-sans); font-optical-sizing: auto; }
+body {
+  font-family: var(--font-sans);
+  font-optical-sizing: auto;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
 
-/* Headlines: regular weight, a little tighter as they grow. */
-.serif, .section-title, .page-title, .hero-tagline, .article-title, .prose h2, .prose h3, .related-title,
-.direction-tag, .note-card-title, .map-origin-tag, .timeline-title, .featured-name, .footer-line,
-.about-title, .interest-tag, .contact-title, .project-card-name, .project-name, .project-tagline,
-.project-extra-title, .feature-title, .workflow-title, .prompt-ticker-text {
+/* Large display headlines: editorial regular weight with optical sizing. */
+.hero-tagline, .page-title, .project-name, .about-title, .article-title, .featured-name, .contact-title, .footer-line {
   font-weight: var(--weight-regular);
+  font-optical-sizing: auto;
+  letter-spacing: -0.026em;
+}
+
+/* Section, card and article subheadings: medium weight (500) gives crisp ink density in both Latin and CJK. */
+.serif, .section-title, .prose h2, .prose h3, .related-title,
+.direction-tag, .note-card-title, .map-origin-tag, .timeline-title,
+.interest-tag, .project-card-name, .project-tagline,
+.project-extra-title, .feature-title, .workflow-title, .prompt-ticker-text {
+  font-weight: var(--weight-medium);
+  font-optical-sizing: auto;
   letter-spacing: var(--tracking-display);
 }
-.hero-tagline, .page-title, .project-name, .about-title, .article-title { letter-spacing: -0.025em; }
-.featured-stats strong, .project-stats strong { font-weight: var(--weight-regular); letter-spacing: -0.02em; }
+.featured-stats strong, .project-stats strong {
+  font-weight: var(--weight-regular);
+  letter-spacing: -0.02em;
+}
 
-/* Body copy: plain and calm. */
-.hero-intro, .section-lede, .featured-tagline, .project-summary, .contact-lede { letter-spacing: -0.005em; }
+/* Chinese optical tuning: avoid over-tightening square-em Hanzi headings and give prose comfortable rhythm. */
+:lang(zh) .hero-tagline,
+:lang(zh) .page-title,
+:lang(zh) .project-name,
+:lang(zh) .about-title,
+:lang(zh) .article-title,
+:lang(zh) .featured-name,
+:lang(zh) .contact-title,
+:lang(zh) .section-title {
+  letter-spacing: -0.012em;
+}
+:lang(zh) .note-card-title,
+:lang(zh) .direction-tag,
+:lang(zh) .timeline-title,
+:lang(zh) .prose h2,
+:lang(zh) .prose h3 {
+  letter-spacing: -0.005em;
+}
 
-/* Labels: small sans, sentence case, quiet colour. */
+/* Editorial italics in blockquotes and callouts. */
+.prose blockquote { font-style: italic; font-weight: var(--weight-regular); }
+:lang(zh) .prose blockquote { font-style: normal; }
+
+/* Body copy: calm, open, legible. */
+.hero-intro, .section-lede, .featured-tagline, .project-summary, .contact-lede { letter-spacing: -0.004em; }
+
+/* Labels: clean sans, sentence case, quiet contrast. */
 .eyebrow, .direction-index, .timeline-label, .featured-label, .featured-others-label, .hero-contact,
 .project-card-kind, .footer-heading, .morph-index, .interest-index, .projects-index span, .feature-index,
 .workflow-index, .project-toc-title, .project-toc-toggle .project-toc-index, .segmented-count, .note-meta,
