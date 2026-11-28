@@ -122,11 +122,26 @@ mark { background: var(--color-mark); color: inherit; border-radius: var(--radiu
 }
 .button:active { transform: scale(0.97); transition-duration: var(--dur-short); transition-timing-function: var(--ease-standard); }
 .button:disabled, .button[aria-disabled="true"] { opacity: var(--opacity-disabled); pointer-events: none; }
-.button-primary { background: var(--color-accent); color: var(--color-on-accent); }
-@media (hover: hover) { .button-primary:hover { background: var(--color-accent-hover); } }
-.button-primary::after { background: var(--color-on-accent); }
+.button-primary {
+  border-color: color-mix(in srgb, var(--color-accent) 55%, var(--color-border-strong));
+  background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  color: var(--color-text-primary);
+}
+.button-primary svg { color: var(--color-accent); transition: transform var(--dur-medium) var(--ease-standard); }
+@media (hover: hover) {
+  .button-primary:hover {
+    border-color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 10%, var(--color-surface));
+  }
+  .button-primary:hover svg { transform: translate(2px, -2px); }
+}
+.button-primary::after { background: var(--color-text-primary); }
 .button-secondary { border-color: var(--color-border-strong); color: var(--color-text-primary); }
-@media (hover: hover) { .button-secondary:hover { border-color: var(--color-text-secondary); } }
+.button-secondary svg { transition: transform var(--dur-medium) var(--ease-standard); }
+@media (hover: hover) {
+  .button-secondary:hover { border-color: var(--color-text-secondary); }
+  .button-secondary:hover svg { transform: translate(2px, -2px); }
+}
 .button-text { padding-inline: var(--space-3); color: var(--color-text-secondary); }
 .button.icon-only { padding-inline: 0; width: var(--tap); }
 .button-row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
