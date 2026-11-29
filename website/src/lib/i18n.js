@@ -197,8 +197,12 @@ export function useT() {
 }
 export const t = (key, ...args) => translate(current, key, ...args);
 
-// English metadata for the published notes, tags and chapters. Missing entries fall back to Chinese.
+// English metadata for the published posts, tags and chapters. Missing entries fall back to Chinese.
 const notes = {
+  'fast-wam-report': {
+    title: 'Fast-WAM: inference acceleration and optimization notes for WAM',
+    summary: 'Breaking down Fast-WAM for accelerating World Action Model inference, with ongoing research insights, optimization ideas, and experiments.',
+  },
   'video-foundations': {title: 'Video generation: understanding time and motion', summary: 'From image representations to temporal modeling: a learning path for reading papers and putting them into practice.'},
   'vla-foundations': {title: 'VLA: from perception to action', summary: 'Following the thread of vision, language and action to build my own map of the fundamentals.'},
   'wam-foundations': {title: 'WAM: connecting prediction and action', summary: 'Questions about state, action and prediction around the WAM models I study.'},

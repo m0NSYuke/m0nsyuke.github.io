@@ -1,0 +1,12 @@
+{
+  "id": "fast-wam-report",
+  "kind": "article",
+  "section": "report",
+  "title": "Fast-WAM：世界动作模型的推理加速与优化思考",
+  "summary": "围绕 Fast-WAM 拆解世界动作模型（WAM）推理加速的核心思路，并持续记录阅读见解、优化设想与实验验证。",
+  "tag": "WAM",
+  "date": "2026-11-28",
+  "image": "note-spiral.png",
+  "status": "published",
+  "sample": true
+}

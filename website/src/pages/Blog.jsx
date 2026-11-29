@@ -98,13 +98,14 @@ export default function Blog({topic}) {
       </div>
       {availableSections.length > 1 && <div className="blog-types" role="radiogroup" aria-label={t('blog.typeFilter')}>
         <button type="button" role="radio" aria-checked={activeSection === 'all'} onClick={() => selectSection('all')}>
-          {t('blog.allTypes')}
+          {t('blog.allTypes')}<span className="segmented-count">{byTag.length}</span>
         </button>
-        {availableSections.map(sec => (
-          <button key={sec} type="button" role="radio" aria-checked={activeSection === sec} className={sec === 'report' ? 'is-report' : ''} onClick={() => selectSection(sec)}>
-            {t(`section.${sec}`)}
-          </button>
-        ))}
+        {availableSections.map(sec => {
+          const count = byTag.filter(item => item.section === sec).length;
+          return <button key={sec} type="button" role="radio" aria-checked={activeSection === sec} className={sec === 'report' ? 'is-report' : ''} onClick={() => selectSection(sec)}>
+            {t(`section.${sec}`)}<span className="segmented-count">{count}</span>
+          </button>;
+        })}
       </div>}
     </div>
     <p className="visually-hidden" aria-live="polite">{t('blog.live', filter === '全部' ? '' : tagLabel(filter, lang), data.length)}</p>
