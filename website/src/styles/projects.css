@@ -4,6 +4,7 @@
 
 /* Home teaser cards */
 .project-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--grid-gap); }
+.project-cards.is-single { grid-template-columns: 1fr; }
 .project-cards > li { display: flex; }
 .project-card {
   position: relative;
@@ -42,6 +43,13 @@
 .project-card-kind { color: var(--color-text-tertiary); font-family: var(--font-mono); font-size: var(--text-caption); line-height: var(--leading-caption); letter-spacing: var(--tracking-mono); }
 .project-card-name { margin-top: var(--space-2); font-family: var(--font-serif); font-size: var(--text-headline-2); line-height: var(--leading-headline-2); letter-spacing: var(--tracking-display); }
 .project-card-tagline { flex: 1; color: var(--color-text-secondary); font-size: var(--text-body); line-height: var(--leading-body); }
+.project-card-summary { color: var(--color-text-secondary); font-size: var(--text-body-sm); line-height: var(--leading-body-sm); }
+.project-cards.is-single .project-card-tagline { flex: 0; color: var(--color-text-primary); }
+@media (min-width: 768px) {
+  .project-cards.is-single .project-card { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: stretch; }
+  .project-cards.is-single .project-card-media { aspect-ratio: auto; min-height: 290px; border-bottom: 0; border-right: 1px solid var(--color-border); }
+  .project-cards.is-single .project-card-body { justify-content: center; gap: var(--space-3); padding: var(--space-6) var(--space-7); }
+}
 .project-card-more {
   display: inline-flex;
   align-items: center;

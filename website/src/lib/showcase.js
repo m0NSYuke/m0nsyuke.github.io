@@ -2,7 +2,6 @@
 // Media lives in public/assets/projects (screenshots captured from each project's own build).
 
 export const ATLAS_URL = '/atlas/';
-export const SOCLOOK_URL = 'https://m0nsyuke.github.io/SOCLOOK/';
 
 export const showcase = [
   {
@@ -47,47 +46,6 @@ export const showcase = [
         ['Gesture control', 'MediaPipe hand tracking turns the view; the camera feed never leaves the browser.'],
       ],
       pipeline: ['model.py', 'Lexer', 'Parser', 'Shape-only interpreter', 'Trace', 'Model IR', '3D scene'],
-    },
-  },
-  {
-    id: 'soclook',
-    name: 'SOCLOOK',
-    repo: 'https://github.com/m0NSYuke/SOCLOOK',
-    live: SOCLOOK_URL,
-    image: () => 'soclook',
-    card: () => 'soclook-hero',
-    tags: ['GitHub Actions', 'Python', 'React', 'Zod', 'RSS / Atom'],
-    zh: {
-      kind: '每周研究工作流',
-      tagline: '自动采集，人工核验，每周一期的全球观察。',
-      summary: '把每周的研究固定成一条流水线：机器负责收集和整理，判断留给读原文之后的人。',
-      body: '采集到的只是待核验的线索，不等于结论。每条正式记录都写清事实、标明推论，附上验证指标、反面证据和原始链接；来源没覆盖到的地方，页面上会明说。',
-      liveLabel: '打开观察站',
-      liveNote: '每周六更新',
-      stats: [['08:35', '', '每周六（北京时间）自动开始采集'], [5, '', '个官方信息源，缺口在页面上列出'], [0, '', '次伪装成功：全部来源失败就保留旧站']],
-      steps: [
-        ['采集', '每周六早上，GitHub Actions 抓取官方 RSS / Atom。'],
-        ['筛选', '按北京时间窗口筛选、去重，拒绝没有日期和不安全的链接。'],
-        ['核验', '阅读原文、交叉核对，把事实和推论分开。'],
-        ['成刊', '写成周报：事实、推论、验证指标、反面证据、原始链接。'],
-        ['发布', '校验编号、日期和前后期引用，通过后自动构建上线。'],
-      ],
-    },
-    en: {
-      kind: 'Weekly research workflow',
-      tagline: 'Collected automatically, checked by hand, published every week.',
-      summary: 'Weekly research as a fixed pipeline: the machine gathers and sorts, and the judgment waits until someone has read the source.',
-      body: 'What gets collected is a lead to verify, not a conclusion. Every published entry separates facts from labelled inferences and comes with what to watch, the evidence against, and the original links; gaps in coverage are listed on the page.',
-      liveLabel: 'Open the observatory',
-      liveNote: 'Updated every Saturday',
-      stats: [['08:35', '', 'every Saturday, Beijing time, collection starts on its own'], [5, '', 'official sources, with coverage gaps listed'], [0, '', 'fake successes: if every source fails, the old site stays']],
-      steps: [
-        ['Collect', 'Every Saturday morning, GitHub Actions fetches official RSS and Atom feeds.'],
-        ['Filter', 'Items are windowed by Beijing time and deduplicated; undated or unsafe links are rejected.'],
-        ['Verify', 'Read the source, cross-check, and keep facts apart from inferences.'],
-        ['Write', 'The issue: facts, inferences, what to watch, the evidence against, the original links.'],
-        ['Publish', 'Numbering, dates and links to earlier issues are validated, then the site rebuilds itself.'],
-      ],
     },
   },
   {

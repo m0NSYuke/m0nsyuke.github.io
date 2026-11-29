@@ -48,7 +48,7 @@ for(const item of data.items.filter(entry=>entry.kind==='article')) {
 
 const latest=data.items.reduce((max,item)=>item.date>max?item.date:max,'2026-01-01');
 // The project sites live in their own repos under the same host; list them so search engines find them.
-const urls=[{url:`${site}/`,date:latest},...pages,{url:`${site}/atlas/`},{url:`${site}/SOCLOOK/`}];
+const urls=[{url:`${site}/`,date:latest},...pages,{url:`${site}/atlas/`}];
 writeFileSync(resolve(dist,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(({url,date})=>`  <url><loc>${escape(url)}</loc>${date?`<lastmod>${date}</lastmod>`:''}</url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(resolve(dist,'robots.txt'),`User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);
 writeFileSync(resolve(dist,'404.html'),withMeta(shell,{title:'页面不存在 · m0NSYuke',description:'这个地址没有内容。',url:`${site}/`}).replace('<meta charset="UTF-8" />','<meta charset="UTF-8" />\n    <meta name="robots" content="noindex" />'));

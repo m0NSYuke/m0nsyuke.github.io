@@ -136,18 +136,21 @@ export function FeaturedProject({id = 'model-atlas'}) {
 // Home page teaser: one large card per project (optionally leaving one out).
 export function ProjectCards({skip} = {}) {
   const lang = useLang(), t = useT();
-  return <Reveal as="ul" stagger className="project-cards" role="list">
-    {showcase.map((project, index) => ({project, index})).filter(({project}) => project.id !== skip).map(({project, index}) => {
+  const list = showcase.map((project, index) => ({project, index})).filter(({project}) => project.id !== skip);
+  const single = list.length === 1;
+  return <Reveal as="ul" stagger className={`project-cards ${single ? 'is-single' : ''}`} role="list">
+    {list.map(({project, index}) => {
       const text = projectText(project, lang);
       return <li key={project.id}>
         <a className="project-card" href={`#projects/${project.id}`}>
           <div className="project-card-media">
-            <ProjectShot name={project.card(lang)} wide={false} width={740} height={project.id === 'soclook' ? 420 : 560}/>
+            <ProjectShot name={project.card(lang)} wide={false} width={740} height={560}/>
           </div>
           <div className="project-card-body">
             <span className="project-card-kind">{String(index + 1).padStart(2, '0')} · {text.kind}</span>
             <h3 className="project-card-name">{project.name}</h3>
             <p className="project-card-tagline">{text.tagline}</p>
+            {single && <p className="project-card-summary">{text.summary}</p>}
             <span className="project-card-more">{t('projects.more')}<ArrowRight size={16} aria-hidden="true"/></span>
           </div>
         </a>

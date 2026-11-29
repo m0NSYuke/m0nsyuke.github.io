@@ -9,8 +9,8 @@ import ContactCard from '../components/Contact';
 import {articles, directions, settings} from '../lib/site';
 import {tagLabel, useLang, useT} from '../lib/i18n';
 
-const SHIPPED = [['atlas', '#projects/model-atlas', 'Model Atlas'], ['soclook', '#projects/soclook', 'SOCLOOK'], ['paperlab', '#projects/paperlab', 'PaperLab']];
-const LINES = [['cmd', 'whoami'], ['out', 'm0NSYuke / embodied AI'], ['cmd', 'ls ./shipped'], ['links', 'atlas  soclook  paperlab']];
+const SHIPPED = [['atlas', '#projects/model-atlas', 'Model Atlas'], ['paperlab', '#projects/paperlab', 'PaperLab']];
+const LINES = [['cmd', 'whoami'], ['out', 'm0NSYuke / embodied AI'], ['cmd', 'ls ./shipped'], ['links', 'atlas  paperlab']];
 
 // Types once per browser session; once complete, shipped entries become interactive links.
 function Terminal() {
