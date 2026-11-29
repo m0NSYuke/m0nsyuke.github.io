@@ -122,10 +122,13 @@ export function ChapterStream() {
 export function Timeline() {
   const t = useT();
   const launched = articles.reduce((min, item) => (item.date < min ? item.date : min), articles[0]?.date || '');
+  const reports = articles.filter(item => item.section === 'report');
+  const latestReport = reports[0]?.date;
   const entries = [
     settings.university && {label: t('timeline.study'), title: t('timeline.studyText', settings)},
     {label: t('timeline.focus'), title: t('timeline.focusText'), tags: directions.map(direction => direction.tag)},
     launched && {label: formatDate(launched).slice(0, 7), title: t('timeline.launch'), text: t('timeline.launchText', articles.filter(item => item.section === 'foundation').length)},
+    latestReport && {label: formatDate(latestReport).slice(0, 7), title: t('timeline.shipped'), text: t('timeline.shippedText', reports.length)},
     chapters().length && {label: t('timeline.next'), title: t('timeline.nextText', chapters().length), next: true},
   ].filter(Boolean);
   return <Reveal as="ol" stagger className="timeline" role="list">

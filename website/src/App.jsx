@@ -4,7 +4,6 @@ import Header from './components/Header';
 import Footer from './components/Footer';
 import Backdrop from './components/Backdrop';
 import Search from './components/Search';
-import FontPreviewDock from './components/FontPreviewDock';
 import {Toaster} from './components/Toast';
 import Home from './pages/Home';
 import Blog from './pages/Blog';
@@ -151,7 +150,6 @@ export function App() {
     </main>
     <Footer/>
     <Search open={search} onClose={() => setSearch(false)} triggerRef={searchRef}/>
-    <FontPreviewDock/>
     <Toaster/>
     <p className="visually-hidden" aria-live="polite" aria-atomic="true">{announcement}</p>
   </>;

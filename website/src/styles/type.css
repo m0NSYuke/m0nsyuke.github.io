@@ -1,27 +1,28 @@
-/* Type v3 — Google Style: Google Sans Flex (variable opsz + wght) + m0 Sans (Noto Sans SC 400/500)
-   across display, headings, body and UI, paired with IBM Plex Mono for code & terminal.
-   Clean geometric-humanist precision modeled after Google DeepMind / Material 3. */
+/* Type — Anthropic Refined: Newsreader (variable optical editorial serif) + m0 Serif (Noto Serif SC 400/500)
+   for headings, Instrument Sans + m0 Sans (Noto Sans SC 400/500) for body & UI, IBM Plex Mono for code
+   and terminal. Eliminates Windows YaHei fallback and pairs crisp CJK 400/500 weights with optical Latin. */
 
 :root {
-  --font-sans: "Google Sans Flex Variable", "m0 Sans", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", system-ui, sans-serif;
-  --font-serif: "Google Sans Flex Variable", "m0 Sans", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", system-ui, sans-serif;
-  --tracking-display: -0.026em;
-  --tracking-label: 0.012em;
+  --font-sans: "Instrument Sans Variable", "m0 Sans", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", "m0 Serif", "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;
+  --tracking-display: -0.022em;
+  --tracking-label: 0.01em;
 }
 
 body {
   font-family: var(--font-sans);
   font-optical-sizing: auto;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-/* Display headlines: crisp medium weight, tight modern tracking. */
+/* Large display headlines: editorial regular weight with optical sizing. */
 .hero-tagline, .page-title, .project-name, .about-title, .article-title, .featured-name, .contact-title, .footer-line {
-  font-weight: var(--weight-medium);
+  font-weight: var(--weight-regular);
   font-optical-sizing: auto;
-  letter-spacing: -0.032em;
+  letter-spacing: -0.026em;
 }
 
-/* Section, card and article headings: medium weight with disciplined geometric rhythm. */
+/* Section, card and article subheadings: medium weight (500) gives crisp ink density in both Latin and CJK. */
 .serif, .section-title, .prose h2, .prose h3, .related-title,
 .direction-tag, .note-card-title, .map-origin-tag, .timeline-title,
 .interest-tag, .project-card-name, .project-tagline,
@@ -31,11 +32,11 @@ body {
   letter-spacing: var(--tracking-display);
 }
 .featured-stats strong, .project-stats strong {
-  font-weight: var(--weight-medium);
-  letter-spacing: -0.03em;
+  font-weight: var(--weight-regular);
+  letter-spacing: -0.02em;
 }
 
-/* Chinese optical tuning: crisp medium Hanzi with balanced tracking. */
+/* Chinese optical tuning: avoid over-tightening square-em Hanzi headings and give prose comfortable rhythm. */
 :lang(zh) .hero-tagline,
 :lang(zh) .page-title,
 :lang(zh) .project-name,
@@ -44,20 +45,24 @@ body {
 :lang(zh) .featured-name,
 :lang(zh) .contact-title,
 :lang(zh) .section-title {
-  letter-spacing: -0.015em;
+  letter-spacing: -0.012em;
 }
 :lang(zh) .note-card-title,
 :lang(zh) .direction-tag,
 :lang(zh) .timeline-title,
 :lang(zh) .prose h2,
 :lang(zh) .prose h3 {
-  letter-spacing: -0.008em;
+  letter-spacing: -0.005em;
 }
 
-/* Body copy: airy geometric legibility. */
-.hero-intro, .section-lede, .featured-tagline, .project-summary, .contact-lede { letter-spacing: -0.006em; }
+/* Editorial italics in blockquotes and callouts. */
+.prose blockquote { font-style: italic; font-weight: var(--weight-regular); }
+:lang(zh) .prose blockquote { font-style: normal; }
 
-/* Labels: clean sentence-case sans with subtle polish. */
+/* Body copy: calm, open, legible. */
+.hero-intro, .section-lede, .featured-tagline, .project-summary, .contact-lede { letter-spacing: -0.004em; }
+
+/* Labels: clean sans, sentence case, quiet contrast. */
 .eyebrow, .direction-index, .timeline-label, .featured-label, .featured-others-label, .hero-contact,
 .project-card-kind, .footer-heading, .morph-index, .interest-index, .projects-index span, .feature-index,
 .workflow-index, .project-toc-title, .project-toc-toggle .project-toc-index, .segmented-count, .note-meta,

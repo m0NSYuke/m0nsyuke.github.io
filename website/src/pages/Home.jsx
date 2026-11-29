@@ -111,7 +111,10 @@ export default function Home() {
     </section>
     <section className="section container chapter" aria-labelledby="blog-title">
       <Reveal className="section-head section-head-row">
-        <h2 id="blog-title" className="section-title">{t('home.latest')}</h2>
+        <div className="section-head-copy">
+          <h2 id="blog-title" className="section-title">{t('home.latest')}</h2>
+          <p className="section-lede">{t('home.blogLede')}</p>
+        </div>
         <a className="text-link" href="#blog">{t('home.allBlog')}<ArrowUpRight size={16} aria-hidden="true"/></a>
       </Reveal>
       <NoteGrid notes={articles.slice(0, 3)}/>
