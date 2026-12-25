@@ -2,6 +2,7 @@
 // Media lives in public/assets/projects (screenshots captured from each project's own build).
 
 export const ATLAS_URL = '/atlas/';
+export const PAPERLAB_URL = 'https://m0nsyuke.github.io/paperlab-site/';
 
 export const showcase = [
   {
@@ -52,47 +53,45 @@ export const showcase = [
     id: 'paperlab',
     name: 'PaperLab',
     repo: 'https://github.com/m0NSYuke/PaperLab',
-    live: 'https://github.com/m0NSYuke/PaperLab#readme',
-    // A local app: the frame shows where it runs, not where its README lives.
-    frameUrl: '127.0.0.1:8000',
+    live: PAPERLAB_URL,
     image: () => 'paperlab',
     card: () => 'paperlab-card',
     tags: ['React', 'TypeScript', 'FastAPI', 'PDF.js', 'llama.cpp', 'Claude Code'],
     zh: {
       kind: '论文精读工作台',
       tagline: '读懂论文，而不只是读完。',
-      summary: '左边是原文，右边是每句都能追到原文的中文讲解；选中英文就地翻译，读完用自测题检验自己是不是真懂了。',
-      body: '报告由 Claude Code 或 Codex 写，但每条引句都要先在原文对应页找到，校验不过就不能发布。翻译用本机显卡上的模型，不联网、不占额度；论文、笔记和学习记录都是电脑上的普通文件。',
-      liveLabel: '安装与上手',
-      liveNote: 'Windows 本机运行 · 论文由你自己导入',
+      summary: '一边是原文与公式推导，一边是直击论文「本质、真实增量与潜在缺陷」的中文深度解读报告；公开 arXiv 论文自动同步到在线阅读站，本地版支持离线划词翻译与 PDF 对照。',
+      body: '发一条 arXiv 链接即可自动导入、拉取 LaTeX 源码与 PDF、生成带可点击 [p.N] 页码锚点的深度报告并发布。每条页码与引句都经过原文校验；翻译使用本机显卡离线运行，论文与个人笔记全部以普通文件留在本地。',
+      liveLabel: '在线阅读站',
+      liveNote: 'GitHub Pages 在线浏览 · 也可在本地 Windows 完整运行',
       extraTitle: '一篇论文怎样被读懂',
-      stats: [[0, '', '条没在原文里找到的引句能进入报告'], [217, '', '条 AI / 机器人术语统一译法'], ['1–2', ' 秒', '本机显卡翻译一句，不占任何额度']],
+      stats: [[49, '+', '篇公开 arXiv 论文在线精读'], [0, '', '条没在原文里找到的引句能进入报告'], ['1–2', ' 秒', '本机显卡翻译一句，不占任何额度']],
       features: [
-        ['有出处的讲解', '每条结论附原文页码和引句，点一下跳页高亮；论文事实、推断和待核实分开标出。'],
-        ['离线划词翻译', '单词和术语查本地词典与术语库，即点即出；整句交给本机的 Hy-MT2 模型，用时启动、空闲退出。'],
-        ['Zotero 式阅读器', '只有一条工具栏，目录栏和讲解栏都能收起；专注模式只留论文。'],
-        ['把理解变成能力', '三遍读法路线、先答后看的自测题、新意度 × 有效性 × 问题大小的打分，还有跨论文的想法本。'],
-        ['为 Agent 设计', 'Claude Code /paper、Codex $paper 生成报告，校验通过才写入；人工笔记和纠错永远不会被覆盖。'],
+        ['本质优先的深度报告', '按核心本质、第一性原理动机、机制数据流、手算数值微例子、实验公平性审计与批判性分析组织，不止复述摘要。'],
+        ['可追溯的页码锚点', '每个关键结论附 [p.N] 原文页码：本地版点一下跳页高亮 PDF，在线阅读站直接打开 arXiv PDF 对应页。'],
+        ['离线划词翻译与阅读器', '本地词典与术语库即点即出，整句由本机 Hy-MT2 模型按需翻译；Anthropic 编排风格搭配可折叠目录。'],
+        ['一键发布静态阅读站', '自动过滤私有 PDF、个人笔记与自测记录，只把公开 arXiv 论文、知识图谱与全文检索发布到 GitHub Pages。'],
+        ['全自动 Agent 工作流', '通过 /paper 自动化技能完成导入、源码精读、Schema 2.0 报告生成与发布，人工笔记和批注永远不会被覆盖。'],
       ],
-      pipeline: ['导入 PDF / arXiv', '固定版本', 'Agent 写报告', '逐条校验引句', '对照阅读', '自测与判断'],
+      pipeline: ['发送 arXiv 链接', '拉取源码与 PDF', '生成深度报告', '校验页码与引句', '对照精读', '发布在线阅读站'],
     },
     en: {
       kind: 'Paper reading workspace',
       tagline: 'Understand papers, not just finish them.',
-      summary: 'The PDF on one side, a Chinese explanation on the other where every sentence traces back to the source; select English to translate it in place, then check yourself with self-tests.',
-      body: 'Claude Code or Codex writes the report, but every quote must be found on its page of the PDF before it can be published. Translation runs on a model on your own GPU, offline and free; papers, notes and study records are plain files on your machine.',
-      liveLabel: 'Get started',
-      liveNote: 'Runs locally on Windows · bring your own papers',
+      summary: 'Deep Chinese reading reports built around essence, real delta, and hidden flaws—published online for public arXiv papers and paired locally with side-by-side PDF viewing and offline translation.',
+      body: 'Drop an arXiv link to automatically import the paper, inspect LaTeX source and PDF, write a Schema 2.0 deep report with clickable [p.N] page anchors, and publish. Every page anchor and quote is source-verified; translation runs offline on a local GPU, and all personal notes stay as plain local files.',
+      liveLabel: 'Open reading site',
+      liveNote: 'Live on GitHub Pages · also runs locally on Windows',
       extraTitle: 'How a paper gets understood',
-      stats: [[0, '', 'quotes reach a report without being found in the PDF'], [217, '', 'AI and robotics terms with consistent translations'], ['1–2', ' s', 'to translate a sentence on a local GPU, no quota used']],
+      stats: [[49, '+', 'public arXiv papers online'], [0, '', 'quotes reach a report without being found in the PDF'], ['1–2', ' s', 'to translate a sentence on a local GPU, no quota used']],
       features: [
-        ['Explanations with sources', 'Every claim carries a page and a quote; one click jumps to it and highlights it. Facts, inferences and open questions are labelled apart.'],
-        ['Offline selection translation', 'Words and terms come from a local dictionary and glossary instantly; sentences go to a Hy-MT2 model on your GPU that starts on demand and stops when idle.'],
-        ['A Zotero-style reader', 'One toolbar; the outline and the explanation pane both fold away, and focus mode leaves only the paper.'],
-        ['Reading into understanding', 'A three-pass route, self-tests you answer before peeking, a novelty × effectiveness × problem-size score and a cross-paper idea notebook.'],
-        ['Built for agents', 'Claude Code /paper and Codex $paper write reports that are validated before they land; your notes and corrections are never overwritten.'],
+        ['Essence-first deep reports', 'Structured around core essence, first-principles motivation, mechanism data flow, hand-worked numerical micro-examples, experimental fairness audits, and sharp critique.'],
+        ['Source-verified page anchors', 'Key claims carry clickable [p.N] anchors: jump and highlight inside the local PDF pane, or open the exact arXiv PDF page on the live site.'],
+        ['Offline selection translation', 'Words and terms resolve instantly from a local glossary; full sentences run on a local Hy-MT2 model, paired with an Anthropic-style editorial reader.'],
+        ['One-command static publishing', 'Automatically filters private PDFs, personal notes, and study data, publishing only public arXiv papers, knowledge graphs, and full-text search to GitHub Pages.'],
+        ['End-to-end agent workflow', 'The /paper skill handles import, LaTeX-first reading, Schema 2.0 report generation, and auto-publish without ever overwriting your own notes.'],
       ],
-      pipeline: ['Import PDF / arXiv', 'Pin the version', 'Agent writes report', 'Verify every quote', 'Read side by side', 'Self-test and judge'],
+      pipeline: ['Send arXiv link', 'Fetch LaTeX & PDF', 'Write deep report', 'Verify anchors & quotes', 'Read side by side', 'Publish live site'],
     },
   },
 ];
