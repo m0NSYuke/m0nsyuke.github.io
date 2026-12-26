@@ -2,6 +2,7 @@ import {useEffect, useId, useRef, useState} from 'react';
 import {ArrowRight, MagnifyingGlass, X} from '@phosphor-icons/react';
 import {articleHref, directions, items, loadFullContent} from '../lib/site';
 import {projectText, showcase} from '../lib/showcase';
+import {readingDomain, readingList} from '../lib/reading';
 import {directionName, noteSummary, noteTitle, tagLabel, useLang, useT} from '../lib/i18n';
 
 const CLOSE_MS = 150;
@@ -89,8 +90,22 @@ export default function Search({open, onClose, triggerRef}) {
       summary: (inBody ? excerpt(body, normalized) : '') || noteSummary(item, lang),
     } : null;
   }).filter(Boolean) : [];
-  const results = [...projectResults, ...noteResults].slice(0, 8);
-  const visit = entry => { window.location.hash = entry.href; onClose(); };
+  const readingResults = normalized ? readingList.map(entry => {
+    const haystack = `${entry.name} ${entry.enName} ${entry.site} ${entry.affiliation} ${entry.zh} ${entry.en} ${readingDomain(entry.url)} 常读 博客 reading blogroll`.toLowerCase();
+    return haystack.includes(needle) ? {
+      key: `reading-${entry.id}`,
+      externalUrl: entry.url,
+      meta: `${t('search.reading')} · ${entry.affiliation}`,
+      title: lang === 'en' ? entry.enName : entry.name,
+      summary: `${readingDomain(entry.url)} — ${lang === 'en' ? entry.en : entry.zh}`,
+    } : null;
+  }).filter(Boolean) : [];
+  const results = [...projectResults, ...noteResults, ...readingResults].slice(0, 8);
+  const visit = entry => {
+    if (entry.externalUrl) window.open(entry.externalUrl, '_blank', 'noopener,noreferrer');
+    else window.location.hash = entry.href;
+    onClose();
+  };
   const keydown = event => {
     if (!results.length) return;
     if (event.key === 'ArrowDown') { event.preventDefault(); setActive(value => (value + 1) % results.length); }

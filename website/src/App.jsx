@@ -41,7 +41,8 @@ function describe({page, id}, lang) {
     blog: {title: id ? `${tagLabel(id, lang)} · ${t('meta.blog')}` : t('meta.blog'), description: t('meta.blogDescription')},
     notes: {title: id ? `${tagLabel(id, lang)} · ${t('meta.blog')}` : t('meta.blog'), description: t('meta.blogDescription')},
     lab: {title: t('meta.lab'), description: t('meta.labDescription')},
-    about: {title: t('meta.about'), description: bioText(settings, lang)},
+    about: {title: id === 'reading' ? t('meta.reading') : t('meta.about'), description: bioText(settings, lang)},
+    reading: {title: t('meta.reading'), description: t('about.readingLede')},
     projects: {title: t('meta.projects'), description: t('meta.projectsDescription')},
     works: {title: t('meta.projects'), description: t('meta.projectsDescription')},
     admin: {title: t('meta.admin'), description},
@@ -61,7 +62,8 @@ function Page({location}) {
   const {page, id, section} = location;
   if (page === 'home') return <Home/>;
   if (page === 'blog' || page === 'notes') return <Blog topic={id || '全部'}/>;
-  if (page === 'about') return <About/>;
+  if (page === 'about') return <About focus={id}/>;
+  if (page === 'reading') return <About focus="reading"/>;
   if (page === 'lab') return <Lab/>;
   if (page === 'projects' || page === 'works') return <Projects focus={page === 'projects' ? id : undefined}/>;
   if (page === 'admin') return <Workbench onUpdated={() => {}}/>;
@@ -78,7 +80,7 @@ export function App() {
   const [search, setSearch] = useState(false);
   const [announcement, setAnnouncement] = useState('');
   const searchRef = useRef(null), mainRef = useRef(null), previousPage = useRef(null);
-  const pageKey = ['blog', 'notes'].includes(location.page) ? 'blog' : location.page === 'projects' ? 'projects' : `${location.page}/${location.id || ''}`;
+  const pageKey = ['blog', 'notes'].includes(location.page) ? 'blog' : location.page === 'projects' ? 'projects' : ['about', 'reading'].includes(location.page) ? 'about' : `${location.page}/${location.id || ''}`;
 
   // Card spotlight: hand the pointer position to whichever card is under it (CSS draws the light).
   useEffect(() => {

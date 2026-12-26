@@ -27,11 +27,13 @@ const walk = (dir, filter) => readdirSync(dir, {withFileTypes: true}).flatMap(en
 });
 
 const showcase = resolve(root, 'src/lib/showcase.js');
+const reading = resolve(root, 'src/lib/reading.js');
+const extraOnly = new Set([showcase, reading]);
 const coreTexts = [];
-const extraTexts = [read(showcase)];
+const extraTexts = [read(showcase), read(reading)];
 
 for (const file of walk(resolve(root, 'src'), name => /\.(jsx?|json)$/.test(name) && !/^(Admin|Workbench)\.jsx$/.test(name) && !name.startsWith('generated-'))) {
-  if (file !== showcase) coreTexts.push(read(file));
+  if (!extraOnly.has(file)) coreTexts.push(read(file));
 }
 for (const file of walk(resolve(root, 'content'), name => /\.(json|md)$/.test(name))) {
   const text = read(file);

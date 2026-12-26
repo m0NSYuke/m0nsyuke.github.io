@@ -72,7 +72,7 @@ export default function Header({route, onSearch, searchRef}) {
   const [menu, setMenu] = useState(false), [scrolled, setScrolled] = useState(false), [shortcut, setShortcut] = useState('Ctrl K');
   const menuRef = useRef(null), menuButton = useRef(null);
   const section = route.split('/')[0];
-  const current = path => section === path || (path === 'blog' && (section === 'notes' || section === 'article')) || (path === 'projects' && section === 'works');
+  const current = path => section === path || (path === 'blog' && (section === 'notes' || section === 'article')) || (path === 'projects' && section === 'works') || (path === 'about' && section === 'reading');
   useEffect(() => setShortcut(isMac() ? '⌘K' : 'Ctrl K'), []);
   useEffect(() => setMenu(false), [route]);
   useEffect(() => {
