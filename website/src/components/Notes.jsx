@@ -10,11 +10,11 @@ export function TagPill({tag}) {
 }
 
 export function NoteMeta({item}) {
-  const t = useT();
+  const lang = useLang(), t = useT();
   return <p className="note-meta">
     <time dateTime={item.date}>{formatDate(item.date)}</time>
     <span aria-hidden="true">·</span>
-    <span>{t('note.minutes', readingMinutes(item))}</span>
+    <span>{t('note.minutes', readingMinutes(item, lang))}</span>
   </p>;
 }
 
@@ -37,6 +37,34 @@ export function NoteCard({item, headingLevel: Heading = 'h3'}) {
 export function NoteGrid({notes, headingLevel, listRef}) {
   return <Reveal as="ul" stagger className="note-grid" role="list" ref={listRef}>
     {notes.map(item => <li key={item.id} data-id={item.id}><NoteCard item={item} headingLevel={headingLevel}/></li>)}
+  </Reveal>;
+}
+
+// Single-column editorial list: title, theme summary, tags, date and reading time.
+export function BlogRow({item, headingLevel: Heading = 'h2', compact = false}) {
+  const lang = useLang(), t = useT();
+  const displayDate = item.updated && item.updated !== item.date ? item.updated : item.date;
+  return <a className={`blog-row ${compact ? 'is-compact' : ''}`} href={articleHref(item)}>
+    <div className="blog-row-date">
+      <time dateTime={displayDate}>{formatDate(displayDate)}</time>
+      <span className="blog-row-duration">{t('note.minutes', readingMinutes(item, lang))}</span>
+    </div>
+    <div className="blog-row-main">
+      <Heading className="blog-row-title">{noteTitle(item, lang)}</Heading>
+      {!compact && <p className="blog-row-summary">{noteSummary(item, lang)}</p>}
+      <div className="blog-row-tags">
+        <TagPill tag={item.tag}/>
+        <span className={`section-badge ${item.section === 'report' ? 'is-report' : ''}`}>{t(`section.${item.section}`)}</span>
+        {item.sample && <span className="living-badge"><span className="living-dot" aria-hidden="true"/>{t('article.growing')}</span>}
+      </div>
+    </div>
+    <span className="blog-row-arrow" aria-hidden="true"><ArrowUpRight size={18}/></span>
+  </a>;
+}
+
+export function BlogList({notes, headingLevel = 'h2', listRef, compact = false}) {
+  return <Reveal as="ol" stagger className={`blog-list ${compact ? 'is-compact' : ''}`} role="list" ref={listRef}>
+    {notes.map(item => <li key={item.id} data-id={item.id}><BlogRow item={item} headingLevel={headingLevel} compact={compact}/></li>)}
   </Reveal>;
 }
 
@@ -80,7 +108,7 @@ export function KnowledgeMap() {
           <span className="map-rail" aria-hidden="true"><span className="map-pulse"/></span>
           <ol className="map-stops" role="list">
             {stops.map((stop, index) => <li key={stop.name} style={{'--s': index}}>
-              <a className="map-stop" href={chapterHref(stop.item, stop.name)}>
+              <a className="map-stop" href={chapterHref(stop.item, lang === 'en' && stop.item.hasEn ? chapterLabel(stop.name, lang) : stop.name)}>
                 <span className="map-stop-dot" aria-hidden="true"/>
                 <span className="map-stop-label">{chapterLabel(stop.name, lang)}</span>
               </a>
@@ -100,7 +128,7 @@ export function ChapterStream() {
   const half = Math.ceil(all.length / 2);
   const rows = [all.slice(0, half), all.slice(half).concat(all.slice(0, Math.max(0, half - (all.length - half))))];
   const chip = (chapter, copy) => <li key={`${chapter.item.id}-${chapter.name}-${copy}`} aria-hidden={copy > 0 || undefined}>
-    <a className="stream-chip" href={chapterHref(chapter.item, chapter.name)} tabIndex={copy > 0 ? -1 : undefined}>
+    <a className="stream-chip" href={chapterHref(chapter.item, lang === 'en' && chapter.item.hasEn ? chapterLabel(chapter.name, lang) : chapter.name)} tabIndex={copy > 0 ? -1 : undefined}>
       <span className="stream-tag">{tagLabel(chapter.direction.tag, lang)}</span>{chapterLabel(chapter.name, lang)}<ArrowUpRight size={14} aria-hidden="true"/>
     </a>
   </li>;

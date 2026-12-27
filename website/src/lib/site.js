@@ -20,8 +20,12 @@ export const directions = [
 
 export const formatDate = date => date.replaceAll('-', '.');
 export const noteCount = count => `${count} 篇文章`;
-// About 400 Chinese characters a minute; never report less than one minute.
-export const readingMinutes = item => Math.max(1, Math.round((item.chars || 0) / 400));
+// About 400 Chinese characters or 220 English words a minute; never report less than one minute.
+export const readingMinutes = (item, lang = 'zh') => (
+  lang === 'en' && item.wordsEn
+    ? Math.max(1, Math.round(item.wordsEn / 220))
+    : Math.max(1, Math.round((item.chars || 0) / 400))
+);
 export const articleHref = item => `#${item.kind}/${item.id}`;
 export const slugify = text => text.trim().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').toLowerCase();
 export const chapterHref = (item, chapter) => `${articleHref(item)}/${slugify(chapter)}`;

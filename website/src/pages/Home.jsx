@@ -3,10 +3,10 @@ import {ArrowRight, ArrowUpRight} from '@phosphor-icons/react';
 import Morph from '../components/Morph';
 import Picture from '../components/Picture';
 import Reveal from '../components/Reveal';
-import {DirectionCards, KnowledgeMap, NoteGrid, Timeline} from '../components/Notes';
+import {DirectionCards, KnowledgeMap, Timeline} from '../components/Notes';
 import {FeaturedProject, ProjectCards} from '../components/Showcase';
 import ContactCard from '../components/Contact';
-import {articles, directions, settings} from '../lib/site';
+import {directions, settings} from '../lib/site';
 import {tagLabel, useLang, useT} from '../lib/i18n';
 
 const SHIPPED = [['atlas', '#projects/model-atlas', 'Model Atlas'], ['paperlab', '#projects/paperlab', 'PaperLab']];
@@ -108,16 +108,6 @@ export default function Home() {
       <FeaturedProject/>
       <p className="featured-others-label">{t('featured.others')}</p>
       <ProjectCards skip="model-atlas"/>
-    </section>
-    <section className="section container chapter" aria-labelledby="blog-title">
-      <Reveal className="section-head section-head-row">
-        <div className="section-head-copy">
-          <h2 id="blog-title" className="section-title">{t('home.latest')}</h2>
-          <p className="section-lede">{t('home.blogLede')}</p>
-        </div>
-        <a className="text-link" href="#blog">{t('home.allBlog')}<ArrowUpRight size={16} aria-hidden="true"/></a>
-      </Reveal>
-      <NoteGrid notes={articles.slice(0, 3)}/>
     </section>
     <section className="section container chapter" aria-labelledby="directions-title">
       <Reveal className="section-head">

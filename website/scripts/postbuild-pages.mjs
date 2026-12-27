@@ -29,6 +29,7 @@ function withMeta(html,{title,description,url,type='website'}) {
 }
 
 const parser=new Marked();
+parser.use({renderer:{code({lang}){if((lang||'').trim().toLowerCase()==='figure')return '';return false;}}});
 const pages=[];
 for(const item of data.items.filter(entry=>entry.kind==='article')) {
   const url=`${site}/blog/${item.id}/`;

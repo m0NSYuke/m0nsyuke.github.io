@@ -1,5 +1,5 @@
 import {useLayoutEffect, useRef, useState} from 'react';
-import {ChapterStream, NoteGrid} from '../components/Notes';
+import {BlogList, ChapterStream} from '../components/Notes';
 import {articles, directions} from '../lib/site';
 import {tagLabel, useLang, useT} from '../lib/i18n';
 
@@ -109,7 +109,7 @@ export default function Blog({topic}) {
       </div>}
     </div>
     <p className="visually-hidden" aria-live="polite">{t('blog.live', filter === '全部' ? '' : tagLabel(filter, lang), data.length)}</p>
-    {data.length ? <NoteGrid notes={data} headingLevel="h2" listRef={listRef}/> : <div className="empty-note"><p>{t('blog.empty')}</p></div>}
+    {data.length ? <BlogList notes={data} headingLevel="h2" listRef={listRef}/> : <div className="empty-note"><p>{t('blog.empty')}</p></div>}
     <div className="section"><ChapterStream/></div>
   </div>;
 }

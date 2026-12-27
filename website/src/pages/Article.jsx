@@ -1,13 +1,14 @@
 import {useEffect, useMemo, useRef, useState} from 'react';
+import {createPortal} from 'react-dom';
 import {ArrowLeft, ArrowRight, CaretDown} from '@phosphor-icons/react';
 import '../styles/article.css';
-import {NoteGrid, TagPill} from '../components/Notes';
+import {BlogList, TagPill} from '../components/Notes';
 import {copyText} from '../components/Toast';
 import {articleHref, articles, formatDate, loadFullContent, readingMinutes, SITE_URL} from '../lib/site';
 import {noteSummary, noteTitle, tagLabel, useLang, useT} from '../lib/i18n';
 import {renderArticle} from '../lib/markdown';
 
-function useReadingProgress(ref) {
+function useReadingProgress(ref, progressRef) {
   useEffect(() => {
     let frame = 0;
     const update = () => {
@@ -18,13 +19,14 @@ function useReadingProgress(ref) {
       const total = rect.height - innerHeight * .6;
       const value = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : 1;
       document.documentElement.style.setProperty('--reading-progress', value.toFixed(4));
+      if (progressRef?.current) progressRef.current.textContent = `${Math.round(value * 100)}%`;
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
     window.addEventListener('scroll', schedule, {passive: true});
     window.addEventListener('resize', schedule);
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); document.documentElement.style.removeProperty('--reading-progress'); };
-  }, [ref]);
+  }, [ref, progressRef]);
 }
 
 function useActiveHeading(container, headings) {
@@ -57,37 +59,101 @@ function scrollToSection(id) {
   element.focus({preventScroll: true});
 }
 
-function Toc({item, headings, active, mobile = false}) {
+function Toc({item, headings, active, progressRef, mobile = false}) {
   const t = useT();
-  const links = headings.map(heading => <li key={heading.id} className={`toc-level-${heading.level}`}>
-    <a href={`#${item.kind}/${item.id}/${heading.id}`} aria-current={active === heading.id ? 'location' : undefined} onClick={event => {
-      event.preventDefault();
-      history.replaceState(null, '', `#${item.kind}/${item.id}/${heading.id}`);
-      scrollToSection(heading.id);
-      if (mobile) event.currentTarget.closest('details')?.removeAttribute('open');
-    }}>{heading.text}</a>
-  </li>);
-  if (mobile) return <details className="toc-mobile"><summary>{t('article.toc')}<CaretDown size={16} aria-hidden="true"/></summary><nav aria-label={t('article.tocLabel')}><ol role="list">{links}</ol></nav></details>;
-  return <nav className="toc" aria-label={t('article.tocLabel')}><p className="toc-title">{t('article.tocTitle')}</p><ol role="list">{links}</ol></nav>;
+  const activeParent = useMemo(() => {
+    let currentH2 = '';
+    for (const heading of headings) {
+      if (heading.level === 2) currentH2 = heading.id;
+      if (heading.id === active) return heading.level === 2 ? heading.id : currentH2;
+    }
+    return '';
+  }, [headings, active]);
+
+  const links = headings.map(heading => {
+    const isCurrent = active === heading.id;
+    const isParentActive = heading.level === 2 && activeParent === heading.id && !isCurrent;
+    return <li key={heading.id} className={`toc-item toc-level-${heading.level}${isCurrent ? ' is-active' : ''}${isParentActive ? ' is-branch-active' : ''}`}>
+      <a href={`#${item.kind}/${item.id}/${heading.id}`} aria-current={isCurrent ? 'location' : undefined} onClick={event => {
+        event.preventDefault();
+        history.replaceState(null, '', `#${item.kind}/${item.id}/${heading.id}`);
+        scrollToSection(heading.id);
+        if (mobile) event.currentTarget.closest('details')?.removeAttribute('open');
+      }}>{heading.text}</a>
+    </li>;
+  });
+
+  if (mobile) {
+    return <details className="toc-mobile">
+      <summary>
+        <span className="toc-mobile-label"><span className="toc-mobile-dot" aria-hidden="true"/>{t('article.tocTitle')}</span>
+        <span className="toc-mobile-right">
+          <span className="toc-count">{t('article.tocSections', headings.length)}</span>
+          <CaretDown size={15} aria-hidden="true"/>
+        </span>
+      </summary>
+      <nav aria-label={t('article.tocLabel')}><ol className="toc-list" role="list">{links}</ol></nav>
+    </details>;
+  }
+
+  return <nav className="toc" aria-label={t('article.tocLabel')}>
+    <div className="toc-head">
+      <p className="toc-title">{t('article.tocTitle')}</p>
+      <span ref={progressRef} className="toc-progress" aria-hidden="true">0%</span>
+    </div>
+    <div className="toc-track">
+      <span className="toc-rail-fill" aria-hidden="true"/>
+      <ol className="toc-list" role="list">{links}</ol>
+    </div>
+  </nav>;
 }
 
 export default function Article({item, section}) {
   const lang = useLang(), t = useT();
-  const [state, setState] = useState({status: 'loading', html: '', headings: []});
-  const articleRef = useRef(null), bodyRef = useRef(null);
-  useReadingProgress(articleRef);
+  const [state, setState] = useState({status: 'loading', html: '', headings: [], isEn: false});
+  const [figureSlots, setFigureSlots] = useState([]);
+  const [figuresRegistry, setFiguresRegistry] = useState(null);
+  const articleRef = useRef(null), bodyRef = useRef(null), progressRef = useRef(null);
+  useReadingProgress(articleRef, progressRef);
   const active = useActiveHeading(bodyRef, state.headings);
+  const markup = useMemo(() => ({__html: state.html}), [state.html]);
 
   useEffect(() => {
     let cancelled = false;
-    setState({status: 'loading', html: '', headings: []});
+    setFigureSlots([]);
+    setState({status: 'loading', html: '', headings: [], isEn: false});
     loadFullContent()
       .then(data => data.items.find(entry => entry.id === item.id))
-      .then(full => renderArticle(full || item))
+      .then(full => {
+        const entry = full || item;
+        const isEn = lang === 'en' && Boolean(entry.bodyEn);
+        const localized = {
+          ...entry,
+          title: noteTitle(entry, lang),
+          body: isEn ? entry.bodyEn : entry.body,
+        };
+        return renderArticle(localized).then(result => ({...result, isEn}));
+      })
       .then(result => { if (!cancelled) setState({status: 'ready', ...result}); })
-      .catch(() => { if (!cancelled) setState({status: 'error', html: '', headings: []}); });
+      .catch(() => { if (!cancelled) setState({status: 'error', html: '', headings: [], isEn: false}); });
     return () => { cancelled = true; };
   }, [item.id, lang]);
+
+  // Mount bespoke interactive / static figures only when the article requests them.
+  useEffect(() => {
+    if (state.status !== 'ready' || !bodyRef.current) { setFigureSlots([]); return; }
+    const nodes = [...bodyRef.current.querySelectorAll('[data-figure]')];
+    if (!nodes.length) { setFigureSlots([]); return; }
+    let cancelled = false;
+    const slots = nodes.map((el, index) => ({el, id: el.dataset.figure, itemId: item.id, lang, key: `${item.id}-${lang}-${index}-${el.dataset.figure}`}));
+    import('../components/figures').then(({FIGURES}) => {
+      if (!cancelled) {
+        setFiguresRegistry(() => FIGURES);
+        setFigureSlots(slots);
+      }
+    }).catch(() => {});
+    return () => { cancelled = true; };
+  }, [state.status, state.html, item.id, lang]);
 
   useEffect(() => {
     if (state.status === 'ready' && section) requestAnimationFrame(() => scrollToSection(section));
@@ -137,22 +203,26 @@ export default function Article({item, section}) {
           <span aria-hidden="true">·</span>
           <time dateTime={item.date}>{formatDate(item.date)}</time>
           <span aria-hidden="true">·</span>
-          <span>{t('article.minutes', readingMinutes(item))}</span>
+          <span>{t('article.minutes', readingMinutes(item, lang))}</span>
           {item.updated && <><span aria-hidden="true">·</span><span>{t('article.updated')} <time dateTime={item.updated}>{formatDate(item.updated)}</time></span></>}
         </div>
         <h1 id="article-title" className="article-title" tabIndex={-1}>{noteTitle(item, lang)}</h1>
         <p className="article-lede">{noteSummary(item, lang)}</p>
-        {item.sample && <p className="status-label"><span aria-hidden="true">🌱</span>{t('article.growing')}</p>}
-        {t('article.onlyZh') && <p className="article-lang-note">{t('article.onlyZh')}</p>}
+        {item.sample && <p className="status-label"><span className="living-dot" aria-hidden="true"/>{t('article.growing')}</p>}
+        {!item.hasEn && t('article.onlyZh') && <p className="article-lang-note">{t('article.onlyZh')}</p>}
       </header>
       <div className="article-layout">
         <div className="article-main">
           {state.headings.length > 1 && <Toc item={item} headings={state.headings} active={active} mobile/>}
           {state.status === 'loading' && <div className="prose-skeleton" role="status"><span className="visually-hidden">{t('article.loading')}</span><i/><i/><i/><i/></div>}
           {state.status === 'error' && <p className="notice" role="alert">{t('article.loadError')}</p>}
-          <div className="prose" lang="zh-CN" ref={bodyRef} dangerouslySetInnerHTML={{__html: state.html}}/>
+          <div key={`${item.id}-${lang}`} className="prose" lang={state.isEn ? 'en' : 'zh-CN'} ref={bodyRef} dangerouslySetInnerHTML={markup}/>
+          {figuresRegistry && figureSlots.filter(slot => slot.itemId === item.id && slot.lang === lang && slot.el.isConnected).map(slot => {
+            const Figure = figuresRegistry[slot.id];
+            return Figure ? createPortal(<Figure/>, slot.el, slot.key) : null;
+          })}
         </div>
-        {state.headings.length > 1 && <aside className="article-aside"><Toc item={item} headings={state.headings} active={active}/></aside>}
+        {state.headings.length > 1 && <aside className="article-aside"><Toc item={item} headings={state.headings} active={active} progressRef={progressRef}/></aside>}
       </div>
       <nav className="article-pager" aria-label={t('article.pager')}>
         {previous ? <a className="pager-link" href={articleHref(previous)}><span><ArrowLeft size={16} aria-hidden="true"/>{t('article.prev')}</span><strong>{noteTitle(previous, lang)}</strong></a> : <span/>}
@@ -160,7 +230,7 @@ export default function Article({item, section}) {
       </nav>
       {others.length > 0 && <section className="related" aria-labelledby="related-title">
         <h2 id="related-title" className="related-title">{related.length ? t('article.moreTag', tagLabel(item.tag, lang)) : t('article.others')}</h2>
-        <NoteGrid notes={others}/>
+        <BlogList notes={others} headingLevel="h3" compact/>
       </section>}
     </article>
   </div>;

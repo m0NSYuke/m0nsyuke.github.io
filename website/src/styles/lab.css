@@ -23,7 +23,7 @@
   pointer-events: none;
 }
 .lab-controls { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6) var(--space-5); border-left: 1px solid var(--color-border); }
-.lab-title { font-size: var(--text-title-sm); line-height: var(--leading-title-sm); }
+.lab-title { font-family: var(--font-serif); font-size: var(--text-title-sm); line-height: var(--leading-title-sm); font-weight: var(--weight-medium); letter-spacing: var(--tracking-display); }
 .lab-controls > p { color: var(--color-text-secondary); font-size: var(--text-body-sm); line-height: var(--leading-body-sm); }
 .range { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--space-3); }
 .range label { font-size: var(--text-label); line-height: var(--leading-label); }

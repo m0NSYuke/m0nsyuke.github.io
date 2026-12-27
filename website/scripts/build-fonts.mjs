@@ -16,8 +16,10 @@ mkdirSync(out, {recursive: true});
 const SOURCES = {
   serif400: require.resolve('@expo-google-fonts/noto-serif-sc/400Regular/NotoSerifSC_400Regular.ttf'),
   serif500: require.resolve('@expo-google-fonts/noto-serif-sc/500Medium/NotoSerifSC_500Medium.ttf'),
+  serif600: require.resolve('@expo-google-fonts/noto-serif-sc/600SemiBold/NotoSerifSC_600SemiBold.ttf'),
   sans400: require.resolve('@expo-google-fonts/noto-sans-sc/400Regular/NotoSansSC_400Regular.ttf'),
   sans500: require.resolve('@expo-google-fonts/noto-sans-sc/500Medium/NotoSansSC_500Medium.ttf'),
+  sans600: require.resolve('@expo-google-fonts/noto-sans-sc/600SemiBold/NotoSansSC_600SemiBold.ttf'),
 };
 
 const read = file => readFileSync(file, 'utf8');
@@ -74,8 +76,10 @@ const cjkCoreRange = toUnicodeRange([...coreSet]);
 const jobs = [
   {family: 'm0 Serif', weight: 400, file: 'm0-serif-400.woff2', source: SOURCES.serif400, chars: coreCjk, range: cjkCoreRange},
   {family: 'm0 Serif', weight: 500, file: 'm0-serif-500.woff2', source: SOURCES.serif500, chars: coreCjk, range: cjkCoreRange},
+  {family: 'm0 Serif', weight: 600, file: 'm0-serif-600.woff2', source: SOURCES.serif600, chars: coreCjk, range: cjkCoreRange},
   {family: 'm0 Sans', weight: 400, file: 'm0-sans-400.woff2', source: SOURCES.sans400, chars: coreCjk, range: cjkCoreRange},
   {family: 'm0 Sans', weight: 500, file: 'm0-sans-500.woff2', source: SOURCES.sans500, chars: coreCjk, range: cjkCoreRange},
+  {family: 'm0 Sans', weight: 600, file: 'm0-sans-600.woff2', source: SOURCES.sans600, chars: coreCjk, range: cjkCoreRange},
 ];
 
 if (extraChars.length) {
@@ -83,8 +87,10 @@ if (extraChars.length) {
   jobs.push(
     {family: 'm0 Serif', weight: 400, file: 'm0-serif-400-extra.woff2', source: SOURCES.serif400, chars: extraStr, range: extraRange},
     {family: 'm0 Serif', weight: 500, file: 'm0-serif-500-extra.woff2', source: SOURCES.serif500, chars: extraStr, range: extraRange},
+    {family: 'm0 Serif', weight: 600, file: 'm0-serif-600-extra.woff2', source: SOURCES.serif600, chars: extraStr, range: extraRange},
     {family: 'm0 Sans', weight: 400, file: 'm0-sans-400-extra.woff2', source: SOURCES.sans400, chars: extraStr, range: extraRange},
     {family: 'm0 Sans', weight: 500, file: 'm0-sans-500-extra.woff2', source: SOURCES.sans500, chars: extraStr, range: extraRange},
+    {family: 'm0 Sans', weight: 600, file: 'm0-sans-600-extra.woff2', source: SOURCES.sans600, chars: extraStr, range: extraRange},
   );
 }
 

@@ -46,7 +46,7 @@ async function loadHighlighter() {
 
 export async function renderArticle(item) {
   const source = item.body || '';
-  const hasCode = /```/.test(source);
+  const hasCode = /```(?!figure\b)/.test(source);
   const [extra, hljs] = await Promise.all([extensions(source), hasCode ? loadHighlighter() : null]);
   const used = new Map();
   const headings = [];
@@ -69,19 +69,24 @@ export async function renderArticle(item) {
     },
     code({text, lang}) {
       const language = (lang || '').split(/\s/)[0].toLowerCase();
+      if (language === 'figure') {
+        const id = text.trim().split(/\s+/)[0];
+        if (!/^[a-z0-9-]+$/.test(id)) return '';
+        return `<div class="article-figure-slot" data-figure="${escape(id)}"></div>`;
+      }
       const known = hljs && language && hljs.getLanguage(language);
       const body = known ? hljs.highlight(text, {language}).value : escape(text);
       return `<div class="code-block"><div class="code-bar"><span>${escape(language || 'text')}</span><button type="button" class="copy-code">${escape(t('article.copy'))}</button></div><pre><code class="hljs${language ? ` language-${escape(language)}` : ''}">${body}</code></pre></div>`;
     },
     image({href, title, text}) {
       const caption = title || text;
-      return `<figure><img src="${escape(href)}" alt="${escape(text)}" loading="lazy" decoding="async">${caption ? `<figcaption>${escape(caption)}</figcaption>` : ''}</figure>`;
+      return `<figure class="prose-figure"><img src="${escape(href)}" alt="${escape(text)}" loading="lazy" decoding="async">${caption ? `<figcaption>${escape(caption)}</figcaption>` : ''}</figure>`;
     },
     table(token) {
       return `<div class="table-scroll" tabindex="0" role="region" aria-label="${escape(t('article.table'))}">${defaultTable.call(this, token)}</div>`;
     },
   }});
-  const html = DOMPurify.sanitize(parser.parse(source), {USE_PROFILES: {html: true, mathMl: true, svg: true}, ADD_ATTR: ['data-anchor', 'tabindex', 'aria-label', 'role', 'target']});
+  const html = DOMPurify.sanitize(parser.parse(source), {USE_PROFILES: {html: true, mathMl: true, svg: true}, ADD_ATTR: ['data-anchor', 'data-figure', 'tabindex', 'aria-label', 'role', 'target']});
   return {html, headings};
 }
 

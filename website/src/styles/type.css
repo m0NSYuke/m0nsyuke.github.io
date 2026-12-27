@@ -1,6 +1,6 @@
-/* Type — Anthropic Refined: Newsreader (variable optical editorial serif) + m0 Serif (Noto Serif SC 400/500)
-   for headings, Instrument Sans + m0 Sans (Noto Sans SC 400/500) for body & UI, IBM Plex Mono for code
-   and terminal. Eliminates Windows YaHei fallback and pairs crisp CJK 400/500 weights with optical Latin. */
+/* Type — Anthropic Editorial System: Newsreader (variable optical serif) + m0 Serif (Noto Serif SC 400/500/600)
+   for wordmark, headlines, leads, and long-form reading prose in both English and Chinese;
+   Instrument Sans + m0 Sans (Noto Sans SC 400/500/600) for clean UI chrome; IBM Plex Mono for code & terminal. */
 
 :root {
   --font-sans: "Instrument Sans Variable", "m0 Sans", "PingFang SC", "HarmonyOS Sans SC", "Noto Sans SC", system-ui, sans-serif;
@@ -15,16 +15,60 @@ body {
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-/* Large display headlines: editorial regular weight with optical sizing. */
+/* Large display headlines: Anthropic editorial regular optical serif. */
 .hero-tagline, .page-title, .project-name, .about-title, .article-title, .featured-name, .contact-title, .footer-line {
   font-weight: var(--weight-regular);
   font-optical-sizing: auto;
   letter-spacing: -0.026em;
 }
 
+/* Wordmark: keep Barlow Condensed display geometry in solid pure ink (no gradient). */
+.wordmark {
+  font-family: var(--font-wordmark);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.045em;
+  color: var(--color-wordmark);
+}
+
+/* Editorial prose, leads, and summaries: Anthropic literary serif in both English and Chinese. */
+.prose,
+.article-lede,
+.page-lede,
+.section-lede,
+.hero-intro,
+.featured-tagline,
+.project-card-tagline,
+.project-summary,
+.project-body,
+.about-intro,
+.about-bio,
+.blog-row-summary,
+.note-card-summary,
+.contact-lede {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+}
+.prose {
+  font-weight: var(--weight-regular);
+  letter-spacing: -0.003em;
+}
+:lang(zh) .prose {
+  letter-spacing: 0.008em;
+  line-height: 1.82;
+}
+.prose table,
+.prose .code-block,
+.prose .dl-fig-bar,
+.prose .dl-fig-tag,
+.prose .dl-panel-note,
+.prose .dl-mini-card p,
+.prose .dl-fig-caption {
+  font-family: var(--font-sans);
+}
+
 /* Section, card and article subheadings: medium weight (500) gives crisp ink density in both Latin and CJK. */
 .serif, .section-title, .prose h2, .prose h3, .related-title,
-.direction-tag, .note-card-title, .map-origin-tag, .timeline-title,
+.direction-tag, .note-card-title, .blog-row-title, .map-origin-tag, .timeline-title,
 .interest-tag, .project-card-name, .project-tagline,
 .project-extra-title, .feature-title, .workflow-title, .prompt-ticker-text {
   font-weight: var(--weight-medium);
@@ -48,6 +92,7 @@ body {
   letter-spacing: -0.012em;
 }
 :lang(zh) .note-card-title,
+:lang(zh) .blog-row-title,
 :lang(zh) .direction-tag,
 :lang(zh) .timeline-title,
 :lang(zh) .prose h2,
@@ -66,7 +111,7 @@ body {
 .eyebrow, .direction-index, .timeline-label, .featured-label, .featured-others-label, .hero-contact,
 .project-card-kind, .footer-heading, .morph-index, .interest-index, .projects-index span, .feature-index,
 .workflow-index, .project-toc-title, .project-toc-toggle .project-toc-index, .segmented-count, .note-meta,
-.article-meta time, .footer-copy, .chapter::before {
+.blog-row-date, .toc-progress, .toc-count, .article-meta time, .footer-copy, .chapter::before {
   font-family: var(--font-sans);
   letter-spacing: var(--tracking-label);
   text-transform: none;

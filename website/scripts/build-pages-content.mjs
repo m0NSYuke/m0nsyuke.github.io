@@ -21,9 +21,22 @@ export function compileContent(contentRoot) {
     if(!['article','project','log'].includes(input.kind)||!['foundation','blog','report'].includes(input.section)||input.status!=='published')throw new Error(`Only explicitly published content is allowed: ${file}`);
     for(const field of ['title','summary','tag','date','image'])if(typeof input[field]!=='string')throw new Error(`Invalid ${field}: ${file}`);
     if(!input.title.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(input.date)||Number.isNaN(Date.parse(input.date))||!images.includes(input.image))throw new Error(`Invalid metadata: ${file}`);
+    if(input.updated!==undefined&&(typeof input.updated!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(input.updated)||Number.isNaN(Date.parse(input.updated))))throw new Error(`Invalid updated date: ${file}`);
+    for(const field of ['titleEn','summaryEn'])if(input[field]!==undefined&&(typeof input[field]!=='string'||input[field].length>2000))throw new Error(`Invalid ${field}: ${file}`);
     const body=readFileSync(resolve(folder,`${input.id}.md`),'utf8');
     if(body.length>100000)throw new Error(`Article too long: ${file}`);
-    return {...Object.fromEntries(['id','kind','section','title','summary','tag','date','image','status'].map(key=>[key,input[key]])),sample:input.sample===true,body};
+    const enFile=resolve(folder,`${input.id}.en.md`);
+    const bodyEn=existsSync(enFile)?readFileSync(enFile,'utf8'):undefined;
+    if(bodyEn&&bodyEn.length>100000)throw new Error(`English article too long: ${file}`);
+    return {
+      ...Object.fromEntries(['id','kind','section','title','summary','tag','date','image','status'].map(key=>[key,input[key]])),
+      ...(input.updated?{updated:input.updated}:{}),
+      ...(input.titleEn?{titleEn:input.titleEn}:{}),
+      ...(input.summaryEn?{summaryEn:input.summaryEn}:{}),
+      sample:input.sample===true,
+      body,
+      ...(bodyEn?{bodyEn}:{}),
+    };
   }).sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));
   return {settings,items};
 }
@@ -43,7 +56,13 @@ export function buildPages({contentRoot=resolve(root,'content'),outputRoot=resol
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
   const data=buildPages();
   // Metadata without bodies ships inside the app bundle so the first paint needs no fetch.
-  const index={settings:data.settings,items:data.items.map(({body,...item})=>({...item,chars:body.replace(/\s+/g,'').length,sections:[...body.matchAll(/^##\s+(.+)$/gm)].map(match=>match[1].trim())}))};
+  const clean=src=>src.replace(/```figure[\s\S]*?```/g,'');
+  const index={settings:data.settings,items:data.items.map(({body,bodyEn,...item})=>({
+    ...item,
+    chars:clean(body).replace(/\s+/g,'').length,
+    sections:[...body.matchAll(/^##\s+(.+)$/gm)].map(match=>match[1].trim()),
+    ...(bodyEn?{hasEn:true,wordsEn:clean(bodyEn).trim().split(/\s+/).filter(Boolean).length,sectionsEn:[...bodyEn.matchAll(/^##\s+(.+)$/gm)].map(match=>match[1].trim())}:{}),
+  }))};
   writeFileSync(resolve(root,'src/generated-content.json'),JSON.stringify(index));
   console.log(`Prepared ${data.items.length} published entries and RSS for GitHub Pages.`);
 }

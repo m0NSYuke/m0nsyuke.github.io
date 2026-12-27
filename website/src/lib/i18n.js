@@ -30,7 +30,7 @@ const strings = {
   zh: {
     skip: '跳到主要内容',
     loading: '正在加载…',
-    'nav.home': '首页', 'nav.blog': '技术博客', 'nav.notes': '技术博客', 'nav.lab': '实验室', 'nav.about': '关于',
+    'nav.home': '首页', 'nav.blog': '博客', 'nav.notes': '博客', 'nav.lab': '实验室', 'nav.about': '关于',
     'nav.projects': '项目',
     'projects.title': '和 AI 一起做出来的东西',
     'projects.lede': '我负责把想法讲清楚、做判断，AI 和我一起把它写成真正能用的工具。这里是已经上线、还在继续用的项目。',
@@ -66,7 +66,7 @@ const strings = {
     'timeline.launch': '网站上线', 'timeline.launchText': n => `写下 VLA、WAM 与视频生成的 ${n} 份学习导览`,
     'timeline.shipped': '工具与技术报告', 'timeline.shippedText': n => `上线 Model Atlas 与 PaperLab，开启 Fast-WAM 等 ${n} 篇技术报告`,
     'timeline.next': '下一步', 'timeline.nextText': n => `深入 WAM 推理加速研究，并持续完善 ${n} 个方向章节`,
-    'blog.title': '技术博客', 'blog.lede': 'VLA、WAM 与视频生成的技术报告、论文拆解与基础知识。',
+    'blog.title': '博客', 'blog.lede': '关于深度学习、具身智能与视频生成的长期思考、技术报告与阅读笔记。',
     'blog.filter': '按方向筛选', 'blog.typeFilter': '按类型筛选', 'blog.all': '全部', 'blog.allTypes': '全部类型',
     'blog.count': n => `${n} 篇文章`, 'blog.live': (tag, n) => tag ? `${tag}：${n} 篇文章` : `全部 ${n} 篇文章`,
     'blog.empty': '这个方向的技术文章正在写作中。',
@@ -88,7 +88,7 @@ const strings = {
     'search.count': n => `${n} 条结果`, 'search.results': '搜索结果', 'search.none': q => `没有找到「${q}」`,
     'search.browse': '试试按研究方向浏览：', 'search.select': '选择', 'search.open': '打开', 'search.esc': '关闭',
     'article.all': '全部文章', 'article.minutes': n => `约 ${n} 分钟`, 'article.updated': '更新于', 'article.growing': '持续更新中',
-    'article.toc': '目录', 'article.tocTitle': '本页目录', 'article.tocLabel': '文章目录', 'article.loading': '正在加载正文',
+    'article.toc': '目录', 'article.tocTitle': '本页目录', 'article.tocLabel': '文章目录', 'article.tocSections': n => `${n} 节`, 'article.loading': '正在加载正文',
     'article.pager': '上一篇和下一篇', 'article.prev': '上一篇', 'article.next': '下一篇',
     'article.moreTag': tag => `更多 ${tag} 文章`, 'article.others': '其他方向的文章',
     'article.copied': '代码已复制', 'article.copiedShort': '已复制', 'article.copy': '复制', 'article.linkCopied': '小节链接已复制',
@@ -103,8 +103,8 @@ const strings = {
     'works.title': '作品', 'works.empty': '项目还在整理。现在可以先去实验室玩一个参数曲面，或者读读技术博客。', 'works.lab': '打开实验室',
     'notFound.title': '这里还没有内容。', 'notFound.article': '这篇内容还没有发布。', 'notFound.text': '链接可能已经失效，或者内容还没有发布。', 'notFound.home': '回到首页',
     'meta.home': 'm0NSYuke · 从理解到行动', 'meta.description': 'm0NSYuke：探索物理智能，研究具身智能与视频生成。作品有 Model Atlas、PaperLab，以及 VLA、WAM 与视频生成的技术博客与技术报告。',
-    'meta.blog': '技术博客', 'meta.blogDescription': 'VLA、WAM 与视频生成方向的技术报告、技术博客与基础知识。',
-    'meta.notes': '技术博客', 'meta.notesDescription': 'VLA、WAM 与视频生成方向的技术报告、技术博客与基础知识。',
+    'meta.blog': '博客', 'meta.blogDescription': '关于深度学习、VLA、WAM 与视频生成的长期思考、技术报告与基础知识。',
+    'meta.notes': '博客', 'meta.notesDescription': '关于深度学习、VLA、WAM 与视频生成的长期思考、技术报告与基础知识。',
     'meta.lab': '实验室', 'meta.labDescription': '可以直接上手的参数曲面实验。', 'meta.about': '关于我', 'meta.reading': '常读博客', 'meta.works': '作品', 'meta.admin': '内容管理', 'meta.missing': '页面不存在',
     copied: '已复制',
   },
@@ -147,7 +147,7 @@ const strings = {
     'timeline.launch': 'Site launched', 'timeline.launchText': n => `Published ${n} learning guides for VLA, WAM and video generation`,
     'timeline.shipped': 'Tools & reports', 'timeline.shippedText': n => `Shipped Model Atlas and PaperLab, and started ${n} technical ${n === 1 ? 'report' : 'reports'} including Fast-WAM`,
     'timeline.next': 'Next', 'timeline.nextText': n => `Advance WAM inference acceleration work and expand the ${n} research-map chapters`,
-    'blog.title': 'Blog', 'blog.lede': 'Technical reports, paper breakdowns, and fundamentals on VLA, WAM, and video generation.',
+    'blog.title': 'Blog', 'blog.lede': 'Ongoing essays on deep learning, technical reports, and fundamentals on VLA, WAM, and video generation.',
     'blog.filter': 'Filter by area', 'blog.typeFilter': 'Filter by type', 'blog.all': 'All', 'blog.allTypes': 'All types',
     'blog.count': n => `${n} ${n === 1 ? 'post' : 'posts'}`, 'blog.live': (tag, n) => tag ? `${tag}: ${n} ${n === 1 ? 'post' : 'posts'}` : `All ${n} posts`,
     'blog.empty': 'The first post in this area is still being written.',
@@ -169,7 +169,7 @@ const strings = {
     'search.count': n => `${n} ${n === 1 ? 'result' : 'results'}`, 'search.results': 'Search results', 'search.none': q => `Nothing found for “${q}”`,
     'search.browse': 'Try browsing by area:', 'search.select': 'Select', 'search.open': 'Open', 'search.esc': 'Close',
     'article.all': 'All posts', 'article.minutes': n => `${n} min read`, 'article.updated': 'Updated', 'article.growing': 'Growing post',
-    'article.toc': 'Contents', 'article.tocTitle': 'On this page', 'article.tocLabel': 'Table of contents', 'article.loading': 'Loading the post',
+    'article.toc': 'Contents', 'article.tocTitle': 'On this page', 'article.tocLabel': 'Table of contents', 'article.tocSections': n => `${n} sections`, 'article.loading': 'Loading the post',
     'article.pager': 'Previous and next posts', 'article.prev': 'Previous', 'article.next': 'Next',
     'article.moreTag': tag => `More ${tag} posts`, 'article.others': 'Posts from other areas',
     'article.copied': 'Code copied', 'article.copiedShort': 'Copied', 'article.copy': 'Copy', 'article.linkCopied': 'Section link copied',
@@ -203,15 +203,19 @@ export const t = (key, ...args) => translate(current, key, ...args);
 
 // English metadata for the published posts, tags and chapters. Missing entries fall back to Chinese.
 const notes = {
+  'deep-learning-understanding': {
+    title: 'Understanding Deep Learning',
+    summary: 'An ongoing essay on deep learning fundamentals — starting with why neural networks actually work and can be trained.',
+  },
   'fast-wam-report': {
-    title: 'Fast-WAM: inference acceleration and optimization notes for WAM',
-    summary: 'Breaking down Fast-WAM for accelerating World Action Model inference, with ongoing research insights, optimization ideas, and experiments.',
+    title: 'Fast-WAM Inference Acceleration: Engineering Optimization and Empirical Findings',
+    summary: 'A staged engineering report across seven experimental rounds (10,464 closed-loop rollouts on RTX 5090), examining torch.compile, one-step / few-step denoising, and late-only cross-attention across latency and success rate.',
   },
   'video-foundations': {title: 'Video generation: understanding time and motion', summary: 'From image representations to temporal modeling: a learning path for reading papers and putting them into practice.'},
   'vla-foundations': {title: 'VLA: from perception to action', summary: 'Following the thread of vision, language and action to build my own map of the fundamentals.'},
   'wam-foundations': {title: 'WAM: connecting prediction and action', summary: 'Questions about state, action and prediction around the WAM models I study.'},
 };
-const tags = {'视频生成': 'Video generation'};
+const tags = {'视频生成': 'Video generation', '深度学习': 'Deep Learning'};
 const chapters = {
   '基础准备': 'Foundations', '模型阅读': 'Reading models', '数据与评估': 'Data and evaluation',
   '问题定义': 'Problem definition', '表示与建模': 'Representation and modeling', '训练与验证': 'Training and validation',
@@ -223,8 +227,8 @@ const directionText = {
   '视频生成': {name: 'Giving time a shape', description: 'From image generation to time and motion, notes from papers and practice.'},
 };
 
-export const noteTitle = (item, lang) => (lang === 'en' && notes[item.id]?.title) || item.title;
-export const noteSummary = (item, lang) => (lang === 'en' && notes[item.id]?.summary) || item.summary;
+export const noteTitle = (item, lang) => (lang === 'en' && (item.titleEn || notes[item.id]?.title)) || item.title;
+export const noteSummary = (item, lang) => (lang === 'en' && (item.summaryEn || notes[item.id]?.summary)) || item.summary;
 export const tagLabel = (tag, lang) => (lang === 'en' && tags[tag]) || tag;
 export const chapterLabel = (name, lang) => (lang === 'en' && chapters[name]) || name;
 export const directionName = (direction, lang) => (lang === 'en' && directionText[direction.tag]?.name) || direction.name;

@@ -14,7 +14,7 @@
   font-weight: var(--weight-bold);
   letter-spacing: -0.045em;
   white-space: nowrap;
-  color: var(--color-text-primary);
+  color: var(--color-wordmark);
   text-wrap: nowrap;
 }
 .hero-grid {

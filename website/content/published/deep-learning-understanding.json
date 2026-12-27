@@ -1,0 +1,15 @@
+{
+  "id": "deep-learning-understanding",
+  "kind": "article",
+  "section": "blog",
+  "title": "深度学习理解",
+  "titleEn": "Understanding Deep Learning",
+  "summary": "一篇长期更新的深度学习思考笔记。从最根本的问题出发：神经网络之所以能 work 并且能够被训练，背后究竟是哪些因素在共同起作用？",
+  "summaryEn": "An ongoing set of notes on deep learning. Starting from a fundamental question: what actually makes neural networks work and trainable in practice?",
+  "tag": "深度学习",
+  "date": "2026-12-26",
+  "updated": "2026-12-26",
+  "image": "note-wave.png",
+  "status": "published",
+  "sample": true
+}

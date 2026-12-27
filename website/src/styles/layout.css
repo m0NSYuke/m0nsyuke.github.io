@@ -26,11 +26,13 @@
   gap: var(--space-3);
   min-height: var(--tap);
   margin-right: auto;
-  color: var(--color-text-primary);
-  font-family: var(--font-mono);
-  font-size: var(--text-body-sm);
-  line-height: var(--leading-body-sm);
-  letter-spacing: var(--tracking-mono);
+  color: var(--color-wordmark);
+  font-family: var(--font-serif);
+  font-size: var(--text-title-sm);
+  line-height: 1;
+  font-weight: var(--weight-medium);
+  font-optical-sizing: auto;
+  letter-spacing: -0.025em;
   transition: opacity var(--dur-short) var(--ease-standard);
 }
 @media (hover: hover) { .brand:hover { opacity: 0.86; } }

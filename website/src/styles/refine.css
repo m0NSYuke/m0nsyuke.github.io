@@ -21,14 +21,13 @@ body::before {
   background-size: 180px 180px;
 }
 
-/* Hero: the wordmark fades into the page like ink settling; a warm glow sits behind the sculpture. */
+/* Hero: solid pure-ink Anthropic serif wordmark (no gradient fade); warm glow sits behind the sculpture. */
 .wordmark {
-  background: linear-gradient(180deg, var(--color-text-primary) 50%, var(--wordmark-fade));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--color-wordmark);
   border-bottom: 0;
-  background-repeat: no-repeat;
 }
 .hero .container > .wordmark + .hero-grid { position: relative; }
 .hero .container > .wordmark + .hero-grid::before {

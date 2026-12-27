@@ -21,9 +21,10 @@ function highlight(text, query) {
 
 // Short excerpt around the first match in the body, so body-only hits are explained.
 function excerpt(body, query) {
-  const index = body.toLowerCase().indexOf(query.toLowerCase());
+  const stripped = body.replace(/```figure[\s\S]*?```/g, ' ');
+  const index = stripped.toLowerCase().indexOf(query.toLowerCase());
   if (index < 0) return '';
-  const clean = body.replace(/[#>*`_\-]+/g, ' ');
+  const clean = stripped.replace(/[#>*`_\-]+/g, ' ');
   const at = clean.toLowerCase().indexOf(query.toLowerCase());
   return (at > 24 ? '…' : '') + clean.slice(Math.max(0, at - 24), at + query.length + 40).replace(/\s+/g, ' ').trim() + '…';
 }
@@ -42,7 +43,7 @@ export default function Search({open, onClose, triggerRef}) {
       element.showModal();
       document.documentElement.classList.add('scroll-locked');
       input.current?.focus();
-      loadFullContent().then(data => setBodies(Object.fromEntries(data.items.map(item => [item.id, item.body])))).catch(() => {});
+      loadFullContent().then(data => setBodies(Object.fromEntries(data.items.map(item => [item.id, {zh: item.body || '', en: item.bodyEn || ''}])))) .catch(() => {});
     } else if (!open && element.open) {
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       setClosing(true);
@@ -78,16 +79,18 @@ export default function Search({open, onClose, triggerRef}) {
     } : null;
   }).filter(Boolean) : [];
   const noteResults = normalized ? items.map(item => {
-    const haystack = `${item.title} ${item.summary} ${item.tag} ${noteTitle(item, lang)} ${noteSummary(item, lang)} ${tagLabel(item.tag, lang)}`.toLowerCase();
-    const body = bodies[item.id] || '';
+    const haystack = `${item.title} ${item.summary} ${item.tag} ${noteTitle(item, 'en')} ${noteSummary(item, 'en')} ${tagLabel(item.tag, 'en')}`.toLowerCase();
+    const pair = bodies[item.id] || {zh: '', en: ''};
+    const primaryBody = lang === 'en' && pair.en ? pair.en : pair.zh;
+    const secondaryBody = lang === 'en' ? pair.zh : pair.en;
     const inMeta = haystack.includes(needle);
-    const inBody = !inMeta && body.toLowerCase().includes(needle);
-    return inMeta || inBody ? {
+    const bodyMatch = !inMeta && (primaryBody.toLowerCase().includes(needle) ? primaryBody : secondaryBody.toLowerCase().includes(needle) ? secondaryBody : '');
+    return inMeta || bodyMatch ? {
       key: `note-${item.id}`,
       href: articleHref(item).slice(1),
       meta: `${tagLabel(item.tag, lang)} · ${t(`section.${item.section}`)}`,
       title: noteTitle(item, lang),
-      summary: (inBody ? excerpt(body, normalized) : '') || noteSummary(item, lang),
+      summary: (bodyMatch ? excerpt(bodyMatch, normalized) : '') || noteSummary(item, lang),
     } : null;
   }).filter(Boolean) : [];
   const readingResults = normalized ? readingList.map(entry => {
